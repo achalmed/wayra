@@ -5,6 +5,8 @@ tarjetas, overlays y pantallas que OBS carga como Fuente de navegador, con sus t
 URL de cada pieza. Es un módulo de [Tiqsi](https://github.com/achalmed/tiqsi): funciona solo, con el anfitrión mínimo
 de Tiqsi, o dentro de una plataforma que lo monte por su manifiesto (como Qillqa).
 
+**Recorrido interactivo:** <https://achalmed.github.io/wayra/> (el código del sitio está en [`sitio/`](sitio/)).
+
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e '.[pruebas,sola]'   # requiere tiqsi
 .venv/bin/python -m pytest -q tests
