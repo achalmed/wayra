@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta · El Dato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  EL DATO — estadística sobre el video (abajo-derecha). Serie insignia del
+  despacho. REGLA DURA: ningún dato sin fuente visible.
+  Parámetros de URL:
+    ?kicker=EL DATO DE LA REGIÓN
+    &cifra=63%
+    &label=de escuelas rurales sin acceso a internet
+    &fuente=Fuente: INEI, 2023
+    &llenas=6&total=10        (micro-barras de proporción)
+    &modo=claro              (claro | tinta)
+  Ejemplo: dato.html?cifra=1 de cada 4&label=niños deja la escuela en zonas rurales&fuente=Fuente: MINEDU 2024
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="card card--br anim-escala">
+      <div class="dato-tv" id="dato">
+        <p class="dato-tv__kicker"><span class="punto"></span><span data-param="kicker" data-default="EL DATO DE LA REGIÓN">EL DATO DE LA REGIÓN</span></p>
+        <p class="dato-tv__cifra" data-param="cifra" data-default="63%">63%</p>
+        <p class="dato-tv__label" data-param="label" data-default="Describe brevemente qué mide la cifra">Describe brevemente qué mide la cifra</p>
+        <div class="dato-tv__barras" id="barras"></div>
+        <p class="dato-tv__fuente" data-param="fuente" data-default="Fuente: (indica siempre la fuente)">Fuente: (indica siempre la fuente)</p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+  <script>
+    // Micro-barras de proporción (visualizan la cifra).
+    var total = parseInt(qp("total","10"),10) || 10;
+    var llenas = parseInt(qp("llenas","6"),10) || 0;
+    var cont = document.getElementById("barras");
+    for (var i=0;i<total;i++){ var b=document.createElement("i"); if(i<llenas)b.className="on"; cont.appendChild(b); }
+    if (qp("modo","claro")==="tinta") document.getElementById("dato").classList.add("dato-tv--tinta");
+  </script>
+</body>
+</html>

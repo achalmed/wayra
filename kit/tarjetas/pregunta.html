@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta · Pregunta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  TARJETA DE PREGUNTA (abajo-izquierda). Muestra en pantalla la pregunta
+  que se está respondiendo — útil en entrevistas y declaraciones.
+  Parámetros de URL:
+    ?etq=LA PREGUNTA
+    &texto=¿Qué hará el despacho por la educación rural?
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="card card--bl anim-lt">
+      <div class="pregunta">
+        <p class="pregunta__etq"><span class="punto punto--qillu"></span><span data-param="etq" data-default="LA PREGUNTA">LA PREGUNTA</span></p>
+        <p class="pregunta__texto" data-param="texto" data-default="Escribe aquí la pregunta">Escribe aquí la pregunta</p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

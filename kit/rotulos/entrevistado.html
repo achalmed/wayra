@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rótulo · Entrevistado / Participante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  RÓTULO DE ENTREVISTADO / PARTICIPANTE (lower third).
+  Identifica a cualquier persona: ciudadano, dirigente, autoridad, periodista.
+  Parámetros de URL:
+    ?nombre=MARÍA QUISPE HUAMÁN
+    &rol=Presidenta · JASS de Quinua
+    &kicker=PARTICIPA           (etiqueta superior)
+  Ejemplo: entrevistado.html?nombre=JOSÉ PÉREZ&rol=Dirigente de regantes&kicker=OPINA
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="lt lt--entrevistado anim-lt">
+      <span class="lt__kicker anim-aparece d1" data-param="kicker" data-default="PARTICIPA">PARTICIPA</span>
+      <div class="lt__cuerpo anim-lt d1">
+        <p class="lt__nombre" data-param="nombre" data-default="NOMBRE APELLIDO">NOMBRE APELLIDO</p>
+        <p class="lt__rol" data-param="rol" data-default="Cargo · Organización">Cargo · Organización</p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

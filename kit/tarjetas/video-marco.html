@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta · Marco de video / material</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  MARCO "REPRODUCIENDO VIDEO / MATERIAL AUDIOVISUAL".
+  Enmarca un clip o material que se está mostrando y muestra su crédito.
+  Parámetros de URL:
+    ?etq=REPRODUCIENDO
+    &credito=Material: Despacho del diputado Nombre Apellido
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="videomarco">
+      <div class="videomarco__borde"></div>
+      <div class="videomarco__etq anim-lt"><span class="punto punto--qillu"></span><span data-param="etq" data-default="REPRODUCIENDO">REPRODUCIENDO</span></div>
+      <div class="videomarco__credito anim-sube" data-param="credito" data-default="Material: Despacho del diputado Nombre Apellido" data-ocultar-si-vacio>Material: Despacho del diputado Nombre Apellido</div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

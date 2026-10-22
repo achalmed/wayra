@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta · Última hora / Comunicado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  ÚLTIMA HORA / COMUNICADO / ANUNCIO (banner ancho inferior).
+  Para noticias, comunicados oficiales y anuncios importantes.
+  Parámetros de URL:
+    ?etq=ÚLTIMA HORA          (COMUNICADO · ANUNCIO · AGENDA…)
+    &subetq=Despacho congresal
+    &titular=Texto principal del anuncio
+    &sub=Línea de apoyo (opcional)
+    &modo=puka               (puka | vino | amarillo)
+  Regla de crisis (aclaraciones): el titular AFIRMA el hecho verdadero,
+  nunca repite el bulo. Ver plantilla 07_crisis/aclaracion del design system.
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="breaking anim-sube" id="bk">
+      <div class="breaking__etq">
+        <b data-param="etq" data-default="ÚLTIMA HORA">ÚLTIMA HORA</b>
+        <small data-param="subetq" data-default="Despacho congresal" data-ocultar-si-vacio>Despacho congresal</small>
+      </div>
+      <div class="breaking__cuerpo">
+        <p class="breaking__titular" data-param="titular" data-default="Escribe aquí el anuncio principal">Escribe aquí el anuncio principal</p>
+        <p class="breaking__sub" data-param="sub" data-default="" data-ocultar-si-vacio></p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+  <script>
+    var m = qp("modo","puka");
+    if (m === "vino") document.getElementById("bk").classList.add("breaking--vino");
+    if (m === "amarillo") document.getElementById("bk").classList.add("breaking--amarillo");
+  </script>
+</body>
+</html>

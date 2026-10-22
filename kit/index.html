@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit OBS Studio · Despacho del diputado Nombre Apellido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--neutral-900);color:var(--neutral-100);
+    font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  a{color:var(--qillu-400);}
+  .wrap{max-width:1280px;margin:0 auto;padding:40px 32px 80px;}
+
+  /* --- Cabecera --- */
+  header.k{display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap;
+    border-bottom:4px solid var(--puka-600);padding-bottom:24px;margin-bottom:8px;}
+  .k__mono{width:80px;height:80px;border-radius:9999px;background:var(--puka-600);
+    color:#fff;display:flex;align-items:center;justify-content:center;flex:none;
+    font-family:var(--font-display);font-weight:900;font-size:38px;}
+  .k__mono i{font-style:normal;width:.18em;height:.18em;border-radius:9999px;
+    background:var(--qillu-400);align-self:flex-end;margin:0 0 .3em .05em;}
+  header.k h1{font-family:var(--font-display);font-weight:900;font-size:34px;margin:0 0 6px;
+    letter-spacing:.01em;}
+  header.k p{margin:0;color:var(--neutral-400);font-size:16px;max-width:640px;}
+  .k__tag{display:inline-block;margin-top:10px;font-family:var(--font-display);font-weight:700;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--qillu-400);}
+
+  /* --- Cómo usar --- */
+  .como{background:var(--neutral-800);border-radius:12px;padding:22px 26px;margin:28px 0;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+  .como h2{grid-column:1/-1;font-family:var(--font-display);font-weight:800;font-size:18px;
+    margin:0;letter-spacing:.02em;}
+  .como ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.6;color:var(--neutral-300);}
+  .como .nota{font-size:13px;color:var(--neutral-400);background:var(--neutral-900);
+    border-left:3px solid var(--qillu-400);padding:12px 16px;border-radius:6px;}
+  code{font-family:var(--font-data);background:var(--neutral-900);padding:2px 7px;border-radius:5px;
+    font-size:13px;color:var(--qillu-300);}
+
+  /* --- Navegación de categorías --- */
+  nav.cats{position:sticky;top:0;z-index:20;background:var(--neutral-900);
+    display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;margin-bottom:8px;
+    border-bottom:1px solid var(--neutral-800);}
+  nav.cats button{font-family:var(--font-display);font-weight:600;font-size:13px;
+    letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
+    background:var(--neutral-800);color:var(--neutral-300);border:0;
+    padding:9px 16px;border-radius:9999px;}
+  nav.cats button.on{background:var(--puka-600);color:#fff;}
+
+  /* --- Secciones y tarjetas --- */
+  section.cat{margin:36px 0 8px;}
+  section.cat > h2{font-family:var(--font-display);font-weight:900;font-size:22px;
+    margin:0 0 4px;display:flex;align-items:center;gap:12px;}
+  section.cat > h2 .dot{width:14px;height:14px;border-radius:9999px;background:var(--puka-600);}
+  section.cat > p{margin:0 0 20px;color:var(--neutral-400);font-size:14.5px;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px;}
+  .card{background:var(--neutral-800);border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;border:1px solid var(--neutral-700);}
+  .prev{position:relative;width:100%;overflow:hidden;background:#11151a;
+    /* fondo tipo "video" para ver la transparencia de overlays */
+    background-image:linear-gradient(135deg,#26332b,#3f4d43 55%,#5c5442);}
+  .prev--full{background-image:none;background:#000;}
+  .prev iframe{position:absolute;top:0;left:0;width:1920px;height:1080px;
+    transform-origin:top left;border:0;pointer-events:none;}
+  .prev__badge{position:absolute;top:10px;right:10px;z-index:2;
+    font-family:var(--font-data);font-size:11px;font-weight:600;
+    background:rgba(17,21,26,.85);color:var(--neutral-200);padding:4px 9px;border-radius:6px;}
+  .card__body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .card__titulo{font-family:var(--font-display);font-weight:800;font-size:17px;margin:0;}
+  .card__desc{font-size:13.5px;color:var(--neutral-400);margin:0;line-height:1.45;flex:1;}
+  .campos{display:grid;gap:8px;}
+  .campo{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;}
+  .campo label{font-size:11.5px;color:var(--neutral-400);font-family:var(--font-display);
+    font-weight:600;letter-spacing:.03em;text-transform:uppercase;text-align:right;}
+  .campo input,.campo select{width:100%;background:var(--neutral-900);color:var(--neutral-100);
+    border:1px solid var(--neutral-700);border-radius:6px;padding:7px 9px;font-size:13px;
+    font-family:var(--font-body);}
+  .card__acc{display:flex;gap:8px;align-items:center;margin-top:2px;}
+  .btn{font-family:var(--font-display);font-weight:700;font-size:12.5px;letter-spacing:.04em;
+    text-transform:uppercase;cursor:pointer;border:0;border-radius:8px;padding:10px 14px;}
+  .btn--primario{background:var(--puka-600);color:#fff;flex:1;}
+  .btn--primario:hover{background:var(--puka-500);}
+  .btn--sec{background:var(--neutral-700);color:var(--neutral-100);}
+  .btn--sec:hover{background:var(--neutral-600);}
+  .url{grid-column:1/-1;font-family:var(--font-data);font-size:11px;color:var(--neutral-500);
+    background:var(--neutral-900);border-radius:6px;padding:8px 10px;word-break:break-all;
+    max-height:56px;overflow:auto;}
+  footer.k{margin-top:60px;padding-top:24px;border-top:1px solid var(--neutral-800);
+    color:var(--neutral-500);font-size:13px;line-height:1.6;}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:var(--qillu-400);color:var(--neutral-900);font-family:var(--font-display);
+    font-weight:700;padding:12px 22px;border-radius:9999px;opacity:0;transition:opacity .2s;
+    pointer-events:none;z-index:50;}
+  .toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="k">
+    <div class="k__mono">A<i></i></div>
+    <div>
+      <h1>Kit de gráficos para OBS Studio</h1>
+      <p>Sistema completo de banners, overlays, rótulos y pantallas para las transmisiones
+         de la entidad del diputado <b>Nombre Apellido</b> (Región). Todas las piezas heredan
+         la identidad visual de la marca (color, tipografía, «el punto», franja de firma).</p>
+      <span class="k__tag">Lema de la entidad</span>
+    </div>
+  </header>
+
+  <div class="como">
+    <h2>Cómo usar este kit en OBS Studio</h2>
+    <ol>
+      <li>En OBS: <b>Fuentes → + → Navegador</b> (Browser).</li>
+      <li>Marca <b>«Archivo local»</b> y elige el <code>.html</code>, o pega la <b>URL</b> que copia este panel.</li>
+      <li>Ancho <code>1920</code> · Alto <code>1080</code> en todas las fuentes.</li>
+      <li>Apila las fuentes: overlay/rótulo/tarjeta <b>encima</b> de tu cámara o video.</li>
+    </ol>
+    <div class="nota">
+      <b>Personaliza sin tocar código:</b> escribe los textos en cada tarjeta de abajo y pulsa
+      <b>«Copiar URL»</b>. Pega esa URL en el campo <b>URL</b> de la fuente de navegador de OBS.
+      Para actualizar un rótulo en vivo, edita la URL y pulsa <b>«Actualizar»</b> en OBS.
+    </div>
+  </div>
+
+  <nav class="cats" id="nav"></nav>
+  <div id="app"></div>
+
+  <footer class="k">
+    <b>Despacho del diputado Nombre Apellido · Región.</b><br>
+    Kit construido sobre el design system de la entidad (<code>identidad-visual</code>).
+    Los colores salen de <code>tokens.css</code>: si cambia la marca, cambia el kit.
+    Configura tus redes reales en las pantallas de <i>Cierre</i> y <i>Contacto</i> antes de transmitir.
+  </footer>
+</div>
+
+<div class="toast" id="toast">URL copiada</div>
+
+<script>
+/* ---- Catálogo de piezas (coincide con los data-param de cada HTML) ---- */
+const PIEZAS = [
+ {cat:"Pantallas", full:true, file:"pantallas/en-breve.html", titulo:"En breve comenzamos",
+  desc:"Standby de apertura con reloj en vivo o cuenta regresiva.",
+  params:[["evento","Evento","Conferencia de prensa de la entidad"],["cuenta","Cuenta MM:SS","5:00"]]},
+ {cat:"Pantallas", full:true, file:"pantallas/pausa.html", titulo:"Pausa",
+  desc:"«Regresamos en breve» para pausas dentro de la transmisión.",
+  params:[["titulo","Título","Regresamos en breve"],["sub","Bajada","Gracias por tu paciencia"]]},
+ {cat:"Pantallas", full:true, file:"pantallas/problemas-tecnicos.html", titulo:"Problemas técnicos",
+  desc:"Interrupción técnica, con ícono de aviso + texto.",
+  params:[["titulo","Título","Estamos resolviendo un problema técnico"],["sub","Bajada","Volvemos en unos minutos. Gracias por tu paciencia."]]},
+ {cat:"Pantallas", full:true, file:"pantallas/cierre.html", titulo:"Cierre de transmisión",
+  desc:"Despedida con redes sociales.",
+  params:[["titulo","Título","Gracias por acompañarnos"],["sub","Bajada","Lema de la entidad"],["red1","Red 1","facebook.com/usuario"],["red2","Red 2",""],["red3","Red 3",""]]},
+ {cat:"Pantallas", full:true, file:"pantallas/portada.html", titulo:"Portada del evento",
+  desc:"Título de apertura para cualquier acto. Modo de color configurable.",
+  params:[["acto","Tipo de acto","Conferencia de prensa"],["titulo","Título","Título del evento"],["meta","Fecha · Lugar","8 de agosto · Ciudad, Región"],["modo","Modo","papel|rojo|tinta|vino"]]},
+ {cat:"Pantallas", full:true, file:"pantallas/contacto.html", titulo:"Contacto y redes",
+  desc:"Pantalla grande de canales y contacto.",
+  params:[["titulo","Título","Síguenos"],["sub","Bajada","Sigue el trabajo por la región"],["red1","Red 1","Facebook: facebook.com/usuario"],["red2","Red 2","TikTok: @usuario"],["red3","Red 3",""],["red4","Red 4",""]]},
+
+ {cat:"Overlays", full:false, file:"overlays/marco-base.html", titulo:"Marco base (frame)",
+  desc:"Mosca de marca + franja de firma. Base para CUALQUIER cobertura.",
+  params:[["cargo","Cargo","Cargo o circunscripción"],["redes","Redes",""]]},
+ {cat:"Overlays", full:false, file:"overlays/en-vivo.html", titulo:"Indicador EN VIVO",
+  desc:"Punto rojo pulsante. Añádelo cuando estés en directo.",
+  params:[["texto","Texto","EN VIVO"],["modo","Modo","vivo|grabando"]]},
+ {cat:"Overlays", full:false, file:"overlays/logo-bug.html", titulo:"Mosca / logo",
+  desc:"Logo persistente en esquina, sin la franja inferior.",
+  params:[["cargo","Cargo","Cargo o circunscripción"]]},
+ {cat:"Overlays", full:false, file:"overlays/sello.html", titulo:"Sello de la entidad (mosca)",
+  desc:"El sello del perfil fijo en una esquina; mono o a color. El arte llega del perfil (rutas.sello, rutas.sello_color).",
+  params:[["arte","Arte (ruta del perfil)","file:///ruta/al/perfil/obs/sello.png"],["arte_color","Arte a color (ruta del perfil)",""],["estilo","Estilo","placa|blanco|tinta|color|color-placa"],["pos","Posición","sup-der|sup-izq|inf-der|inf-izq"],["ancho","Ancho (px)","300"]]},
+ {cat:"Overlays", full:false, file:"overlays/reloj.html", titulo:"Reloj y fecha",
+  desc:"Reloj en vivo con la hora del computador de OBS.",
+  params:[["pos","Posición","arriba|abajo"],["seg","Segundos","no|si"]]},
+ {cat:"Overlays", full:false, file:"overlays/ticker.html", titulo:"Ticker / cintillo",
+  desc:"Franja inferior con mensajes que corren en bucle.",
+  params:[["etq","Etiqueta","INFORMA"],["t1","Mensaje 1","Despacho del diputado Nombre Apellido — Región"],["t2","Mensaje 2","Lema de la entidad"],["t3","Mensaje 3",""]]},
+
+ {cat:"Rótulos", full:false, file:"rotulos/diputado.html", titulo:"Rótulo del diputado",
+  desc:"Identifica a Nombre Apellido en cámara.",
+  params:[["kicker","Etiqueta","EN VIVO"],["nombre","Nombre","NOMBRE DEL TITULAR"],["rol","Cargo","Cargo o circunscripción"],["quechua","Quechua",""]]},
+ {cat:"Rótulos", full:false, file:"rotulos/entrevistado.html", titulo:"Rótulo de entrevistado",
+  desc:"Identifica a cualquier persona: ciudadano, dirigente, autoridad.",
+  params:[["kicker","Etiqueta","PARTICIPA"],["nombre","Nombre","MARÍA QUISPE HUAMÁN"],["rol","Cargo","Presidenta · JASS de Quinua"]]},
+ {cat:"Rótulos", full:false, file:"rotulos/ubicacion.html", titulo:"Ubicación y evento",
+  desc:"Sitúa la transmisión: dónde y qué acto es.",
+  params:[["kicker","Etiqueta","DESDE"],["lugar","Lugar","CIUDAD, REGIÓN"],["evento","Evento","Diálogo con juntas de regantes"]]},
+ {cat:"Rótulos", full:false, file:"rotulos/tema.html", titulo:"Tema / sección",
+  desc:"Marca el eje temático (Educación, Salud, Fiscalización…).",
+  params:[["kicker","Etiqueta","TEMA"],["tema","Tema","EDUCACIÓN"],["bajada","Bajada","Prioridad de la entidad"]]},
+
+ {cat:"Tarjetas", full:false, file:"tarjetas/breaking.html", titulo:"Última hora / comunicado",
+  desc:"Banner ancho para noticias, comunicados y anuncios.",
+  params:[["etq","Etiqueta","ÚLTIMA HORA"],["subetq","Sub-etiqueta","Despacho congresal"],["titular","Titular","Escribe aquí el anuncio principal"],["sub","Bajada",""],["modo","Modo","puka|vino|amarillo"]]},
+ {cat:"Tarjetas", full:false, file:"tarjetas/cita.html", titulo:"Cita / frase",
+  desc:"Resalta una frase clave del diputado o de un participante.",
+  params:[["texto","Frase","La educación es la primera prioridad de la región"],["autor","Autor","Nombre Apellido · Cargo o circunscripción"]]},
+ {cat:"Tarjetas", full:false, file:"tarjetas/dato.html", titulo:"El Dato",
+  desc:"Estadística con fuente obligatoria y micro-barras.",
+  params:[["kicker","Etiqueta","EL DATO DE LA REGIÓN"],["cifra","Cifra","63%"],["label","Descripción","de escuelas rurales sin acceso a internet"],["fuente","Fuente","Fuente: INEI, 2023"],["llenas","Barras llenas","6"],["total","Barras total","10"]]},
+ {cat:"Tarjetas", full:false, file:"tarjetas/proyecto-ley.html", titulo:"Proyecto de ley",
+  desc:"Presenta una iniciativa y su estado en el trámite.",
+  params:[["estado","Estado","EN DEBATE"],["kicker","Etiqueta","PROYECTO DE LEY"],["titulo","Título","Acceso a internet en escuelas rurales"],["meta","Meta","N.° 00123/2026-CR · Comisión de Educación"]]},
+ {cat:"Tarjetas", full:false, file:"tarjetas/pregunta.html", titulo:"Tarjeta de pregunta",
+  desc:"Muestra en pantalla la pregunta que se responde.",
+  params:[["etq","Etiqueta","LA PREGUNTA"],["texto","Pregunta","¿Qué hará el despacho por la educación rural?"]]},
+ {cat:"Tarjetas", full:false, file:"tarjetas/video-marco.html", titulo:"Marco de video",
+  desc:"Enmarca material audiovisual y muestra su crédito.",
+  params:[["etq","Etiqueta","REPRODUCIENDO"],["credito","Crédito","Material: Despacho del diputado Nombre Apellido"]]},
+];
+
+const PREV_W = 344; // ancho de la miniatura de preview
+const app = document.getElementById("app");
+const nav = document.getElementById("nav");
+const cats = [...new Set(PIEZAS.map(p => p.cat))];
+
+const descCat = {
+  "Pantallas":"Ocupan toda la pantalla (fondo opaco). Úsalas como escenas de espera o transición.",
+  "Overlays":"Elementos transparentes que van SIEMPRE encima del video durante la transmisión.",
+  "Rótulos":"Lower thirds para identificar personas, lugares y temas. Se rellenan por la URL.",
+  "Tarjetas":"Gráficos de contenido que aparecen sobre el video en momentos puntuales."
+};
+
+// Construye la URL de una pieza con sus parámetros actuales.
+function urlDe(p, valores){
+  const qs = Object.entries(valores)
+    .filter(([k,v]) => v !== "" && v != null && !String(v).includes("|")) // no exportar placeholders "a|b"
+    .map(([k,v]) => k + "=" + encodeURIComponent(v)).join("&");
+  const base = new URL(p.file, location.href).href;
+  return qs ? base + "?" + qs : base;
+}
+
+function tarjeta(p){
+  const card = document.createElement("div");
+  card.className = "card";
+  const valores = {};
+  p.params.forEach(([k,l,d]) => valores[k] = (d && d.includes("|")) ? "" : (d||""));
+
+  const badge = p.full ? "1920×1080 · Pantalla" : "1920×1080 · Overlay";
+  card.innerHTML = `
+    <div class="prev ${p.full?'prev--full':''}">
+      <span class="prev__badge">${badge}</span>
+      <iframe loading="lazy" title="${p.titulo}"></iframe>
+    </div>
+    <div class="card__body">
+      <h3 class="card__titulo">${p.titulo}</h3>
+      <p class="card__desc">${p.desc}</p>
+      <div class="campos"></div>
+      <div class="card__acc">
+        <button class="btn btn--primario">Copiar URL</button>
+        <button class="btn btn--sec" title="Abrir en pestaña nueva">Abrir</button>
+      </div>
+      <div class="url"></div>
+    </div>`;
+
+  const prev = card.querySelector(".prev");
+  const iframe = card.querySelector("iframe");
+  const campos = card.querySelector(".campos");
+  const urlBox = card.querySelector(".url");
+
+  // Escala la miniatura 1920×1080 al ancho de la tarjeta.
+  const scale = PREV_W / 1920;
+  prev.style.height = (1080*scale) + "px";
+  iframe.style.transform = "scale(" + scale + ")";
+  // (el ancho real de .prev lo fija el grid; usamos PREV_W como referencia de escala)
+  prev.style.maxWidth = "100%";
+
+  function refresca(){
+    const u = urlDe(p, valores);
+    urlBox.textContent = u;
+    // Para el preview mostramos SIEMPRE los valores (incluidos los de ejemplo).
+    const previewVals = {};
+    p.params.forEach(([k,l,d]) => { previewVals[k] = valores[k] || ((d&&d.includes("|"))? d.split("|")[0] : d) || ""; });
+    const pu = new URL(p.file, location.href).href + "?" +
+      Object.entries(previewVals).filter(([k,v])=>v!=="").map(([k,v])=>k+"="+encodeURIComponent(v)).join("&");
+    if (iframe.src !== pu) iframe.src = pu;
+    return u;
+  }
+
+  p.params.forEach(([k,l,d]) => {
+    const row = document.createElement("div"); row.className = "campo";
+    const opciones = (d && d.includes("|")) ? d.split("|") : null;
+    if (opciones){
+      row.innerHTML = `<label>${l}</label><select data-k="${k}">` +
+        opciones.map(o=>`<option value="${o}">${o}</option>`).join("") + `</select>`;
+      const sel = row.querySelector("select");
+      valores[k] = opciones[0];
+      sel.onchange = () => { valores[k] = sel.value; refresca(); };
+    } else {
+      row.innerHTML = `<label>${l}</label><input data-k="${k}" value="${(d||'').replace(/"/g,'&quot;')}">`;
+      const inp = row.querySelector("input");
+      inp.oninput = () => { valores[k] = inp.value; refresca(); };
+    }
+    campos.appendChild(row);
+  });
+
+  card.querySelector(".btn--primario").onclick = () => {
+    const u = refresca();
+    navigator.clipboard?.writeText(u).then(mostrarToast, ()=>{});
+  };
+  card.querySelector(".btn--sec").onclick = () => window.open(refresca(), "_blank");
+
+  refresca();
+  return card;
+}
+
+cats.forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c; b.onclick = () => location.hash = c;
+  nav.appendChild(b);
+  const sec = document.createElement("section"); sec.className = "cat"; sec.id = "cat-"+c;
+  sec.innerHTML = `<h2><span class="dot"></span>${c}</h2><p>${descCat[c]||""}</p><div class="grid"></div>`;
+  const grid = sec.querySelector(".grid");
+  PIEZAS.filter(p => p.cat === c).forEach(p => grid.appendChild(tarjeta(p)));
+  app.appendChild(sec);
+});
+
+// Resalta la categoría activa según el scroll.
+const secs = cats.map(c => document.getElementById("cat-"+c));
+addEventListener("scroll", () => {
+  let act = 0;
+  secs.forEach((s,i) => { if (s.getBoundingClientRect().top < 120) act = i; });
+  [...nav.children].forEach((b,i) => b.classList.toggle("on", i===act));
+});
+nav.firstChild && nav.firstChild.classList.add("on");
+
+let toastT;
+function mostrarToast(){
+  const t = document.getElementById("toast");
+  t.classList.add("show"); clearTimeout(toastT);
+  toastT = setTimeout(()=>t.classList.remove("show"), 1400);
+}
+</script>
+</body>
+</html>

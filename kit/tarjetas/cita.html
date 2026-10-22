@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta · Cita / Frase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  CITA / FRASE DESTACADA (abajo-izquierda). Resalta una frase clave
+  del diputado o de un participante durante la transmisión.
+  Parámetros de URL:
+    ?texto=La educación es la primera prioridad de la región
+    &autor=Nombre Apellido · Cargo o circunscripción
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="card card--bl anim-lt">
+      <div class="cita-tv">
+        <span class="cita-tv__comilla">”</span>
+        <p class="cita-tv__texto" data-param="texto" data-default="Escribe aquí la frase que quieres destacar">Escribe aquí la frase que quieres destacar</p>
+        <p class="cita-tv__autor" data-param="autor" data-default="Nombre Apellido · Cargo o circunscripción">Nombre Apellido · Cargo o circunscripción</p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

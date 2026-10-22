@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pantalla · Contacto y redes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  PANTALLA "CONTACTO Y REDES" (llamada a seguir/contactar).
+  Parámetros de URL (rellena tus canales; los vacíos se ocultan):
+    ?titulo=Síguenos
+    &sub=Sigue el trabajo por la región
+    &red1=Facebook: facebook.com/usuario
+    &red2=TikTok: @usuario
+    &red3=Despacho: (correo o teléfono)
+    &red4=
+-->
+<body>
+  <div class="escena escena--full m-tinta fondo-puntos">
+    <div class="punto-gigante punto-gigante--tl anim-respira"></div>
+    <div class="standby">
+      <span class="standby__kicker anim-aparece"><span class="punto punto--qillu"></span><span>Despacho del diputado Nombre Apellido</span></span>
+      <h1 class="standby__titulo anim-sube" data-param="titulo" data-default="Síguenos">Síguenos</h1>
+      <p class="standby__sub anim-sube d1" data-param="sub" data-default="Sigue el trabajo por la región" data-ocultar-si-vacio>Sigue el trabajo por la región</p>
+      <div class="standby__redes anim-sube d2" style="flex-direction:column;align-items:flex-start;gap:22px;font-size:40px">
+        <span data-param="red1" data-default="Facebook: facebook.com/usuario" data-ocultar-si-vacio>Facebook: facebook.com/usuario</span>
+        <span data-param="red2" data-default="" data-ocultar-si-vacio></span>
+        <span data-param="red3" data-default="" data-ocultar-si-vacio></span>
+        <span data-param="red4" data-default="" data-ocultar-si-vacio></span>
+      </div>
+    </div>
+    <div class="standby__firma">
+      <span class="standby__firma-marca"><span class="wordmark on-dark" style="font-size:34px">APELLIDO<span class="punto punto--qillu"></span></span></span>
+      <span class="standby__firma-cargo" data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</span>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

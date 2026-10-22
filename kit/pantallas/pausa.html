@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pantalla · Pausa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  PANTALLA "PAUSA / REGRESAMOS EN BREVE" (pantalla completa).
+  Parámetros de URL:
+    ?titulo=Volvemos en breve
+    &sub=No te vayas
+    &cargo=Cargo o circunscripción
+-->
+<body>
+  <div class="escena escena--full m-vino fondo-puntos">
+    <div class="punto-gigante punto-gigante--tl anim-respira"></div>
+    <div class="standby standby--centro">
+      <span class="standby__kicker anim-aparece"><span class="punto punto--qillu"></span><span>Pausa</span></span>
+      <h1 class="standby__titulo anim-escala" data-param="titulo" data-default="Regresamos en breve">Regresamos en breve</h1>
+      <p class="standby__sub anim-sube d1" data-param="sub" data-default="Gracias por tu paciencia">Gracias por tu paciencia</p>
+    </div>
+    <div class="standby__firma">
+      <span class="standby__firma-marca"><span class="wordmark on-dark" style="font-size:34px">APELLIDO<span class="punto punto--qillu"></span></span></span>
+      <span class="standby__firma-cargo" data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</span>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

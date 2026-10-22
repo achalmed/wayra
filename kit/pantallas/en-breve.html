@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pantalla · En breve comenzamos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  PANTALLA "EN BREVE COMENZAMOS" (standby de apertura, pantalla completa).
+  Muestra un reloj en vivo o una cuenta regresiva antes de empezar.
+  Parámetros de URL:
+    ?evento=Conferencia de prensa de la entidad
+    &cuenta=5:00             (si la pones, descuenta; si no, muestra la hora)
+    &cargo=Cargo o circunscripción
+-->
+<body>
+  <div class="escena escena--full m-tinta fondo-puntos">
+    <div class="punto-gigante anim-respira"></div>
+    <div class="standby">
+      <span class="standby__kicker anim-aparece"><span class="punto"></span><span>Despacho del diputado Nombre Apellido</span></span>
+      <h1 class="standby__titulo anim-sube">En breve <em>comenzamos</em></h1>
+      <p class="standby__sub anim-sube d1" data-param="evento" data-default="Gracias por acompañarnos" data-ocultar-si-vacio>Gracias por acompañarnos</p>
+      <div class="standby__reloj anim-sube d2" id="marcador" data-reloj>00:00</div>
+    </div>
+    <div class="barra-espera"><i></i></div>
+    <div class="standby__firma">
+      <span class="standby__firma-marca"><span class="wordmark on-dark" style="font-size:34px">APELLIDO<span class="punto punto--qillu"></span></span></span>
+      <span class="standby__firma-cargo" data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</span>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+  <script>
+    // Si viene ?cuenta=MM:SS, el marcador descuenta; si no, es un reloj en vivo.
+    var c = qp("cuenta","");
+    var m = document.getElementById("marcador");
+    if (c) { m.removeAttribute("data-reloj"); m.setAttribute("data-cuenta", c); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rótulo · Tema / Sección</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  RÓTULO DE TEMA / SECCIÓN (lower third).
+  Marca el eje temático de la intervención (ejes de la entidad: Educación,
+  Salud, Agricultura, DDHH, Fiscalización, Distritalización).
+  Parámetros de URL:
+    ?tema=EDUCACIÓN
+    &bajada=Prioridad de la entidad
+    &kicker=TEMA
+  Ejemplo: tema.html?tema=FISCALIZACIÓN&bajada=Datos, no promesas
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="lt lt--tema anim-lt">
+      <span class="lt__kicker anim-aparece d1">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 5 2 9l10 4 10-4v6"/><path d="M6 10.6V16c0 1 2.7 3 6 3s6-2 6-3v-5.4"/></svg>
+        <span data-param="kicker" data-default="TEMA">TEMA</span>
+      </span>
+      <div class="lt__cuerpo anim-lt d1">
+        <p class="lt__nombre" data-param="tema" data-default="EDUCACIÓN">EDUCACIÓN</p>
+        <p class="lt__rol" data-param="bajada" data-default="" data-ocultar-si-vacio></p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

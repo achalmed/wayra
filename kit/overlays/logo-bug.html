@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Overlay · Logo (mosca)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  MOSCA DE CANAL con nombre (logo persistente arriba-derecha).
+  Úsalo cuando quieras identidad en pantalla SIN la franja de firma inferior.
+  Parámetros de URL:
+    ?cargo=Cargo o circunscripción
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="bug anim-escala">
+      <span class="monograma">A<i></i></span>
+      <span class="bug__txt">
+        <b>Nombre Apellido</b>
+        <small data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</small>
+      </span>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

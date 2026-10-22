@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta · Proyecto de Ley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  PROYECTO DE LEY / INICIATIVA / DOCUMENTO (abajo-izquierda).
+  Presenta una iniciativa y su estado en el trámite legislativo.
+  Parámetros de URL:
+    ?estado=EN DEBATE        (EN ELABORACIÓN · PRESENTADO · EN COMISIÓN · APROBADO)
+    &kicker=PROYECTO DE LEY
+    &titulo=Título breve de la iniciativa
+    &meta=N.° 00123/2026-CR · Comisión de Educación
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="card card--bl anim-lt">
+      <div class="pl">
+        <span class="pl__estado" data-param="estado" data-default="PRESENTADO">PRESENTADO</span>
+        <p class="pl__kicker" data-param="kicker" data-default="PROYECTO DE LEY">PROYECTO DE LEY</p>
+        <p class="pl__titulo" data-param="titulo" data-default="Título de la iniciativa legislativa">Título de la iniciativa legislativa</p>
+        <p class="pl__meta" data-param="meta" data-default="N.° 00000/2026-CR" data-ocultar-si-vacio>N.° 00000/2026-CR</p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

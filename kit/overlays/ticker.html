@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Overlay · Ticker / cintillo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  TICKER / CINTILLO que corre (franja inferior). Para titulares, comunicados,
+  anuncios o mensajes de servicio. Se desplaza en bucle continuo.
+  Parámetros de URL (hasta 6 mensajes; los vacíos se ocultan):
+    ?etq=INFORMA
+    &t1=Primer mensaje&t2=Segundo mensaje&t3=...&t4=...&t5=...&t6=...
+  Ejemplo: ticker.html?etq=AGENDA&t1=Hoy 4 p.m. audiencia pública en Huanta
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="ticker anim-sube">
+      <div class="ticker__etq"><span class="punto"></span><span data-param="etq" data-default="INFORMA">INFORMA</span></div>
+      <div class="ticker__pista">
+        <div class="ticker__track">
+          <span class="ticker__item" data-param="t1" data-default="Despacho del diputado Nombre Apellido — Región" data-ocultar-si-vacio>Despacho del diputado Nombre Apellido — Región</span>
+          <span class="ticker__item" data-param="t2" data-default="Lema de la entidad" data-ocultar-si-vacio>Lema de la entidad</span>
+          <span class="ticker__item" data-param="t3" data-default="" data-ocultar-si-vacio></span>
+          <span class="ticker__item" data-param="t4" data-default="" data-ocultar-si-vacio></span>
+          <span class="ticker__item" data-param="t5" data-default="" data-ocultar-si-vacio></span>
+          <span class="ticker__item" data-param="t6" data-default="" data-ocultar-si-vacio></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

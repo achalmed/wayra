@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pantalla · Portada del evento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  PORTADA / INTRO DEL EVENTO (título de apertura, pantalla completa).
+  Sirve para presentar cualquier acto: conferencia, reunión, visita, audiencia.
+  Parámetros de URL:
+    ?acto=Conferencia de prensa       (tipo de acto — etiqueta superior)
+    &titulo=Título del evento
+    &meta=8 de agosto · Ciudad, Región
+    &modo=papel                       (papel | rojo | tinta | vino)
+-->
+<body>
+  <div class="escena escena--full m-papel fondo-puntos" id="esc">
+    <div class="punto-gigante anim-respira"></div>
+    <div class="standby">
+      <span class="standby__kicker anim-aparece"><span class="punto"></span><span data-param="acto" data-default="Actividad de la entidad">Actividad de la entidad</span></span>
+      <h1 class="standby__titulo anim-sube" data-param="titulo" data-default="Título del evento">Título del evento</h1>
+      <p class="standby__sub anim-sube d1" data-param="meta" data-default="Fecha · Lugar" data-ocultar-si-vacio>Fecha · Lugar</p>
+    </div>
+    <div class="standby__firma">
+      <span class="standby__firma-marca"><span class="wordmark" style="font-size:34px" id="wm">APELLIDO<span class="punto"></span></span></span>
+      <span class="standby__firma-cargo" data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</span>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+  <script>
+    // Modo de color de la portada.
+    var modos = {papel:"m-papel",rojo:"m-rojo",tinta:"m-tinta",vino:"m-vino"};
+    var modo = modos[qp("modo","papel")] || "m-papel";
+    var esc = document.getElementById("esc");
+    esc.classList.remove("m-papel"); esc.classList.add(modo);
+    // Sobre fondos oscuros el wordmark va en claro.
+    if (modo === "m-tinta" || modo === "m-vino" || modo === "m-rojo") {
+      document.getElementById("wm").classList.add("on-dark");
+    }
+  </script>
+</body>
+</html>

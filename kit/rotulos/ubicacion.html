@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rótulo · Ubicación y evento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  RÓTULO DE UBICACIÓN Y NOMBRE DEL EVENTO (lower third).
+  Sitúa la transmisión: dónde estamos y de qué acto se trata.
+  Parámetros de URL:
+    ?lugar=Ciudad, Región
+    &evento=Diálogo con juntas de regantes
+    &kicker=DESDE
+  Ejemplo: ubicacion.html?lugar=I.E. San Juan · Huanta&evento=Visita a institución educativa
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="lt lt--ubicacion anim-lt">
+      <span class="lt__kicker anim-aparece d1">
+        <span class="punto punto--qillu"></span><span data-param="kicker" data-default="DESDE">DESDE</span>
+      </span>
+      <div class="lt__cuerpo anim-lt d1">
+        <p class="lt__nombre" data-param="lugar" data-default="CIUDAD, REGIÓN">CIUDAD, REGIÓN</p>
+        <p class="lt__rol" data-param="evento" data-default="Nombre de la actividad">Nombre de la actividad</p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Overlay · EN VIVO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  INDICADOR "EN VIVO" — punto rojo pulsante, arriba-izquierda.
+  Estándar universal de TV (no militante): señala transmisión en directo.
+  Parámetros de URL:
+    ?texto=EN VIVO           (usa GRABANDO / DIRECTO / ÚLTIMA HORA si quieres)
+    &modo=vivo               (vivo = rojo · grabando = tinta con punto rojo)
+  Ejemplo: en-vivo.html?texto=DIRECTO
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="envivo anim-escala" id="ind">
+      <span class="envivo__dot"></span>
+      <span data-param="texto" data-default="EN VIVO">EN VIVO</span>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+  <script>
+    // El modo "grabando" cambia el color del indicador.
+    if (qp("modo","vivo") === "grabando") document.getElementById("ind").classList.add("envivo--grabando");
+  </script>
+</body>
+</html>

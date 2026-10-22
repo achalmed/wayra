@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pantalla · Cierre de transmisión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  PANTALLA "CIERRE DE TRANSMISIÓN" (despedida).
+  Parámetros de URL:
+    ?titulo=Gracias por acompañarnos
+    &sub=Lema de la entidad
+    &red1=facebook.com/usuario
+    &red2=&red3=            (redes adicionales; vacías se ocultan)
+-->
+<body>
+  <div class="escena escena--full m-vino fondo-puntos">
+    <div class="punto-gigante anim-respira"></div>
+    <div class="standby">
+      <span class="standby__kicker anim-aparece"><span class="punto punto--qillu"></span><span>Hasta la próxima</span></span>
+      <h1 class="standby__titulo anim-sube" data-param="titulo" data-default="Gracias por acompañarnos">Gracias por acompañarnos</h1>
+      <p class="standby__sub anim-sube d1" data-param="sub" data-default="Lema de la entidad">Lema de la entidad</p>
+      <div class="standby__redes anim-sube d2">
+        <span data-param="red1" data-default="facebook.com/usuario" data-ocultar-si-vacio>facebook.com/usuario</span>
+        <span data-param="red2" data-default="" data-ocultar-si-vacio></span>
+        <span data-param="red3" data-default="" data-ocultar-si-vacio></span>
+      </div>
+    </div>
+    <div class="standby__firma">
+      <span class="standby__firma-marca"><span class="wordmark on-dark" style="font-size:34px">APELLIDO<span class="punto punto--qillu"></span></span></span>
+      <span class="standby__firma-cargo" data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</span>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>
