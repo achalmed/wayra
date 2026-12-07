@@ -22,15 +22,15 @@
     &ancho=300               (ancho del arte en px)
     &opacidad=0.95           (0 a 1)
   Ejemplo: sello.html?arte=file:///…/sello.png&estilo=placa&pos=inf-der&ancho=280
-  Sin `arte`, muestra una placa con el texto neutro «Lema de la entidad».
+  Sin `arte`, muestra una placa con el lema del perfil ({{lema}}).
   Notas: sup-izq choca con el indicador EN VIVO si ambos están activos.
   Si el arte a color tiene trazos oscuros, sobre video oscuro usa color-placa.
 -->
 <body>
   <div class="escena escena--overlay">
     <div class="sello-mosca anim-aparece" id="sello">
-      <img alt="Lema de la entidad" hidden>
-      <span class="sello-mosca__texto" hidden>Lema de la entidad</span>
+      <img alt="{{lema}}" hidden>
+      <span class="sello-mosca__texto" hidden>{{lema}}</span>
     </div>
   </div>
   <script src="../_base/obs.js"></script>

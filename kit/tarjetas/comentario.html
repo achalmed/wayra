@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta · Comentario destacado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  COMENTARIO DESTACADO (arriba a la derecha). El comentario de la audiencia que se lee al aire: quien comenta ve su
+  nombre en pantalla y los demás se animan a escribir. Pensada para la cabina en vivo (?cabina=comentario).
+  Parámetros de URL:
+    ?etq=Desde los comentarios&nombre=Nombre de quien comenta&texto=El comentario
+-->
+<body>
+  <div class="escena escena--overlay">
+    <div class="card card--tr anim-lt">
+      <div class="comentario">
+        <p class="comentario__etq"><span class="punto"></span><span data-param="etq" data-default="DESDE LOS COMENTARIOS">DESDE LOS COMENTARIOS</span></p>
+        <p class="comentario__nombre" data-param="nombre" data-default="Nombre de quien comenta" data-ocultar-si-vacio>Nombre de quien comenta</p>
+        <p class="comentario__texto" data-param="texto" data-default="Escribe aquí el comentario que se lee al aire">Escribe aquí el comentario que se lee al aire</p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

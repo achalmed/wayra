@@ -2,17 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Rótulo · Nombre Apellido</title>
+<title>Rótulo · {{titular}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_base/obs.css">
 </head>
 <!--
-  RÓTULO DEL DIPUTADO (lower third) — identifica a Nombre Apellido en cámara.
-  Parámetros de URL (todos opcionales; traen los valores oficiales por defecto):
-    ?nombre=NOMBRE DEL TITULAR
-    &rol=Cargo o circunscripción
+  RÓTULO DEL DIPUTADO (lower third) — identifica al titular en cámara.
+  Parámetros de URL (todos opcionales; sin ellos, el nombre y el cargo salen del perfil de marca):
+    ?nombre={{titular}}
+    &rol={{cargo}}
     &kicker=EN VIVO           (etiqueta superior; p.ej. tipo de acto)
     &quechua=                 (segunda línea bilingüe — validar con hablante chanka)
   Ejemplo: diputado.html?kicker=CONFERENCIA DE PRENSA
@@ -24,8 +24,8 @@
         <span class="punto punto--qillu"></span><span data-param="kicker" data-default="EN VIVO">EN VIVO</span>
       </span>
       <div class="lt__cuerpo anim-lt d1">
-        <p class="lt__nombre" data-param="nombre" data-default="NOMBRE DEL TITULAR">NOMBRE DEL TITULAR</p>
-        <p class="lt__rol" data-param="rol" data-default="Cargo o circunscripción">Cargo o circunscripción</p>
+        <p class="lt__nombre" data-param="nombre" data-default="{{titular}}">{{titular}}</p>
+        <p class="lt__rol" data-param="rol" data-default="{{cargo}}">{{cargo}}</p>
         <p class="lt__quechua" data-param="quechua" data-default="" data-ocultar-si-vacio></p>
       </div>
     </div>

@@ -12,10 +12,10 @@
   RÓTULO DE UBICACIÓN Y NOMBRE DEL EVENTO (lower third).
   Sitúa la transmisión: dónde estamos y de qué acto se trata.
   Parámetros de URL:
-    ?lugar=Ciudad, Región
+    ?lugar={{sede}}, {{region}}   (por omisión, del perfil)
     &evento=Diálogo con juntas de regantes
     &kicker=DESDE
-  Ejemplo: ubicacion.html?lugar=I.E. San Juan · Huanta&evento=Visita a institución educativa
+  Ejemplo: ubicacion.html?lugar=I.E. San Juan · Ciudad&evento=Visita a institución educativa
 -->
 <body>
   <div class="escena escena--overlay">
@@ -24,7 +24,7 @@
         <span class="punto punto--qillu"></span><span data-param="kicker" data-default="DESDE">DESDE</span>
       </span>
       <div class="lt__cuerpo anim-lt d1">
-        <p class="lt__nombre" data-param="lugar" data-default="CIUDAD, REGIÓN">CIUDAD, REGIÓN</p>
+        <p class="lt__nombre" data-param="lugar" data-default="{{sede}}, {{region}}">{{sede}}, {{region}}</p>
         <p class="lt__rol" data-param="evento" data-default="Nombre de la actividad">Nombre de la actividad</p>
       </div>
     </div>

@@ -12,7 +12,7 @@
   PANTALLA "CIERRE DE TRANSMISIÓN" (despedida).
   Parámetros de URL:
     ?titulo=Gracias por acompañarnos
-    &sub=Lema de la entidad
+    &sub={{lema}}
     &red1=facebook.com/usuario
     &red2=&red3=            (redes adicionales; vacías se ocultan)
 -->
@@ -22,7 +22,7 @@
     <div class="standby">
       <span class="standby__kicker anim-aparece"><span class="punto punto--qillu"></span><span>Hasta la próxima</span></span>
       <h1 class="standby__titulo anim-sube" data-param="titulo" data-default="Gracias por acompañarnos">Gracias por acompañarnos</h1>
-      <p class="standby__sub anim-sube d1" data-param="sub" data-default="Lema de la entidad">Lema de la entidad</p>
+      <p class="standby__sub anim-sube d1" data-param="sub" data-default="{{lema}}">{{lema}}</p>
       <div class="standby__redes anim-sube d2">
         <span data-param="red1" data-default="facebook.com/usuario" data-ocultar-si-vacio>facebook.com/usuario</span>
         <span data-param="red2" data-default="" data-ocultar-si-vacio></span>
@@ -31,7 +31,7 @@
     </div>
     <div class="standby__firma">
       <span class="standby__firma-marca"><span class="wordmark on-dark" style="font-size:34px">APELLIDO<span class="punto punto--qillu"></span></span></span>
-      <span class="standby__firma-cargo" data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</span>
+      <span class="standby__firma-cargo" data-param="cargo" data-default="{{cargo}}">{{cargo}}</span>
     </div>
   </div>
   <script src="../_base/obs.js"></script>

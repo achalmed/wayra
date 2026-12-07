@@ -1,5 +1,5 @@
 /* ============================================================
-   KIT OBS STUDIO — Despacho del diputado Nombre Apellido (Región)
+   KIT OBS STUDIO — los textos de la entidad llegan del perfil de marca (obs.js)
    Hoja base del kit de transmisiones. HEREDA los colores de marca
    del design system (tokens.css) → coherencia total con el resto
    del material de la entidad. Cero HEX sueltos: todo sale de tokens.
@@ -9,6 +9,11 @@
    · Pantallas (standby)          → fondo OPACO de marca (ocupan todo).
    ============================================================ */
 @import url("../../../tokens/tokens.css");
+
+/* El texto tenue sobre los fondos claros del kit: neutral-700 (5,1:1 sobre papel, 5,7 sobre blanco). El
+   --text-secondary de la marca (neutral-600) da 3,4 y 3,9, bajo el 4,5 de WCAG; en video, además, la compresión
+   lo come (2026-11-14, diseño medido). */
+:root{--obs-tenue:var(--neutral-700);}
 
 /* ================= RESET / LIENZO ================= */
 *,*::before,*::after{box-sizing:border-box;}
@@ -24,8 +29,8 @@ html,body{margin:0;padding:0;background:transparent;
 .escena--full{background:var(--bg-papel);}         /* pantalla completa opaca */
 
 /* Modos de color heredados del MASTER (F6 §4.b) para pantallas full */
-.m-papel   {--esc-bg:var(--bg-papel);      --esc-text:var(--text-primary); --esc-muted:var(--text-secondary); --esc-accent:var(--brand-primary);}
-.m-blanco  {--esc-bg:var(--bg-blanco);     --esc-text:var(--text-primary); --esc-muted:var(--text-secondary); --esc-accent:var(--brand-primary);}
+.m-papel   {--esc-bg:var(--bg-papel);      --esc-text:var(--text-primary); --esc-muted:var(--obs-tenue); --esc-accent:var(--brand-primary);}
+.m-blanco  {--esc-bg:var(--bg-blanco);     --esc-text:var(--text-primary); --esc-muted:var(--obs-tenue); --esc-accent:var(--brand-primary);}
 .m-rojo    {--esc-bg:var(--brand-primary); --esc-text:var(--neutral-100);  --esc-muted:var(--puka-100);       --esc-accent:var(--brand-secondary);}
 .m-vino    {--esc-bg:var(--bg-vino);       --esc-text:var(--neutral-100);  --esc-muted:var(--puka-200);       --esc-accent:var(--brand-secondary);}
 .m-amarillo{--esc-bg:var(--brand-secondary);--esc-text:var(--neutral-900); --esc-muted:var(--qillu-800);      --esc-accent:var(--puka-800);}
@@ -73,7 +78,9 @@ html,body{margin:0;padding:0;background:transparent;
   display:inline-flex;align-items:baseline;gap:.05em;}
 .wordmark .punto{width:.16em;height:.16em;align-self:flex-end;margin-bottom:.06em;}
 .wordmark--qillu .punto{background:var(--brand-secondary);}
-.on-dark .wordmark{color:var(--neutral-100);}
+/* En claro sobre lo oscuro: dentro de un .on-dark o con la clase en la misma marca (así la llevan las pantallas;
+   solo con el descendiente quedaba en tinta sobre tinta, invisible, 2026-11-14). */
+.on-dark .wordmark,.wordmark.on-dark,.firma-video .wordmark{color:var(--neutral-100);}
 
 /* ================= FRANJA DE FIRMA (innegociable — F8 zona 3) ================= */
 /* Sello de reconocimiento inferior. Sobre video usa fondo Tinta translúcido. */
@@ -102,7 +109,7 @@ html,body{margin:0;padding:0;background:transparent;
   text-transform:uppercase;color:var(--neutral-400);margin-top:4px;}
 .bug--claro{background:rgba(245,241,236,.92);}
 .bug--claro .bug__txt{color:var(--text-primary);}
-.bug--claro .bug__txt small{color:var(--text-secondary);}
+.bug--claro .bug__txt small{color:var(--obs-tenue);}
 
 /* Mosca mínima: solo el monograma en la esquina (marco base). */
 .mosca{position:absolute;top:52px;right:60px;z-index:6;}
@@ -159,7 +166,7 @@ html,body{margin:0;padding:0;background:transparent;
 .lt--tema .lt__nombre{font-size:64px;}
 .lt--claro .lt__cuerpo{background:rgba(245,241,236,.96);}
 .lt--claro .lt__nombre{color:var(--text-primary);}
-.lt--claro .lt__rol{color:var(--text-secondary);}
+.lt--claro .lt__rol{color:var(--obs-tenue);}
 
 /* Ícono de sector (chip) para el rótulo de tema. */
 .lt__icono{position:absolute;right:-4px;top:-4px;width:96px;height:96px;
@@ -218,7 +225,7 @@ html,body{margin:0;padding:0;background:transparent;
 .dato-tv__barras{display:flex;gap:6px;margin:0 0 18px;}
 .dato-tv__barras i{flex:1;height:16px;border-radius:3px;background:var(--neutral-300);}
 .dato-tv__barras i.on{background:var(--brand-primary);}
-.dato-tv__fuente{font-family:var(--font-body);font-size:20px;color:var(--text-secondary);margin:0;}
+.dato-tv__fuente{font-family:var(--font-body);font-size:20px;line-height:1.35;color:var(--obs-tenue);margin:0;overflow-wrap:anywhere;}
 .dato-tv--tinta{background:var(--bg-tinta);border-top-color:var(--brand-secondary);}
 .dato-tv--tinta .dato-tv__cifra,.dato-tv--tinta .dato-tv__kicker{color:var(--brand-secondary);}
 .dato-tv--tinta .dato-tv__label{color:var(--neutral-100);}
@@ -236,7 +243,7 @@ html,body{margin:0;padding:0;background:transparent;
 .pl__titulo{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1.12;
   color:var(--text-primary);margin:0 0 14px;}
 .pl__meta{font-family:var(--font-data);font-weight:600;font-size:22px;
-  font-variant-numeric:tabular-nums;color:var(--text-secondary);margin:0;}
+  font-variant-numeric:tabular-nums;color:var(--obs-tenue);margin:0;}
 
 /* — TARJETA DE PREGUNTA (entrevistas) — */
 .pregunta{max-width:1200px;padding:36px 52px;background:rgba(36,31,28,.95);
@@ -290,7 +297,7 @@ html,body{margin:0;padding:0;background:transparent;
 .standby__sub{font-family:var(--font-display);font-weight:600;font-size:44px;line-height:1.2;
   color:var(--esc-muted);margin:0;max-width:1200px;}
 .standby__quechua{font-family:var(--font-body);font-style:italic;font-size:34px;
-  color:var(--esc-muted);opacity:.85;margin:0;}
+  color:var(--esc-muted);margin:0;}
 .standby__reloj{font-family:var(--font-data);font-weight:700;font-size:96px;line-height:1;
   font-variant-numeric:tabular-nums;color:var(--esc-accent);margin:8px 0;}
 .standby__redes{display:flex;flex-wrap:wrap;gap:32px;margin-top:16px;
@@ -363,3 +370,54 @@ html,body{margin:0;padding:0;background:transparent;
 /* El index escala el lienzo dentro de un marco con transform. */
 .marco-preview{position:relative;overflow:hidden;background:#20242a;}
 .marco-preview .escena{position:absolute;top:0;left:0;transform-origin:top left;}
+
+/* Mientras obs.js trae los textos del perfil, la pieza espera quieta y oculta (como mucho 1,5 s). */
+html[data-cargando] body{visibility:hidden;}
+html[data-cargando] *{animation-play-state:paused !important;}
+
+/* ================= CABINA EN VIVO (2026-12-05, tras el EP10 de la radio) ================= */
+/* FRASE EN GRANDE: lo que el invitado acaba de decir, al centro y en letra grande, sobre una franja de vino.
+   Va sobre el video (o sobre el modo radio); la cabina la publica y la oculta sin tocar OBS. */
+/* El centrado va en la caja: la animación de entrada (anim-escala) usa transform y pisaría un translate. */
+.frase-caja{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:90px;}
+.frase{position:relative;width:1560px;
+  padding:56px 80px 48px;background:var(--bg-vino);color:var(--neutral-100);
+  border-left:16px solid var(--brand-secondary);box-shadow:0 24px 60px rgba(0,0,0,.35);}
+.frase__comilla{position:absolute;left:52px;top:-46px;font-family:var(--font-display);font-weight:900;
+  font-size:200px;line-height:1;color:var(--brand-secondary);}
+.frase__texto{font-family:var(--font-display);font-weight:900;font-size:76px;line-height:1.08;margin:0;
+  text-wrap:balance;}
+.frase__autor{display:flex;align-items:center;gap:16px;margin:28px 0 0;font-family:var(--font-body);
+  font-weight:700;font-size:30px;letter-spacing:.04em;text-transform:uppercase;color:var(--puka-100);}
+.frase__autor .punto{width:16px;height:16px;background:var(--brand-secondary);}
+
+/* COMENTARIO DESTACADO: el comentario de la audiencia que se lee al aire (nombre y texto), arriba a la derecha
+   para no chocar con los rótulos de abajo. */
+.comentario{width:880px;padding:30px 40px;background:var(--bg-blanco);color:var(--text-primary);
+  border-top:10px solid var(--brand-primary);box-shadow:0 18px 48px rgba(0,0,0,.30);}
+.comentario__etq{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-family:var(--font-display);
+  font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-primary);}
+.comentario__nombre{font-family:var(--font-display);font-weight:800;font-size:32px;margin:0 0 8px;}
+.comentario__texto{font-family:var(--font-body);font-weight:600;font-size:36px;line-height:1.22;margin:0;
+  color:var(--obs-tenue);}
+
+/* MODO RADIO: pantalla opaca que cubre el video del invitado cuando solo llega su audio. Oculta, deja ver el video. */
+/* El contenido vive arriba (la franja de abajo es de los rótulos) y las ondas a la derecha, lejos de ellos. */
+.standby--radio{justify-content:flex-start;padding:200px 760px 0 160px;}
+.standby--radio .standby__titulo{font-size:110px;}
+.ondas{position:absolute;right:180px;top:300px;display:flex;align-items:flex-end;gap:18px;height:260px;}
+.ondas i{display:block;width:22px;border-radius:11px;background:var(--esc-accent);opacity:.92;
+  animation:onda 1.1s ease-in-out infinite;}
+.ondas i:nth-child(2n){animation-duration:.9s}.ondas i:nth-child(3n){animation-duration:1.4s}
+.ondas i:nth-child(4n){animation-duration:.7s}.ondas i:nth-child(5n){animation-duration:1.2s}
+@keyframes onda{0%,100%{height:28px}50%{height:260px}}
+@media (prefers-reduced-motion:reduce){.ondas i{animation:none;height:120px}}
+
+/* El retrato del titular en el modo radio (imagen de marca, fondo transparente): a la derecha, de pie sobre el borde de
+   abajo y lejos de los rótulos de la izquierda. Con retrato, las ondas no van (chocarían). */
+.retrato-radio{position:absolute;right:40px;bottom:0;height:980px;max-width:900px;object-fit:contain;
+  object-position:bottom right;pointer-events:none;}
+.escena:has(.retrato-radio[src]) .ondas{display:none;}
+
+/* Al salir de la cabina, las piezas se desvanecen en vez de desaparecer de golpe. */
+body.saliendo .escena{opacity:0;transition:opacity .35s ease;}

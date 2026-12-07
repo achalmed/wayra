@@ -13,14 +13,14 @@
   Enmarca un clip o material que se está mostrando y muestra su crédito.
   Parámetros de URL:
     ?etq=REPRODUCIENDO
-    &credito=Material: Despacho del diputado Nombre Apellido
+    &credito=Material: {{organizacion}}
 -->
 <body>
   <div class="escena escena--overlay">
     <div class="videomarco">
       <div class="videomarco__borde"></div>
       <div class="videomarco__etq anim-lt"><span class="punto punto--qillu"></span><span data-param="etq" data-default="REPRODUCIENDO">REPRODUCIENDO</span></div>
-      <div class="videomarco__credito anim-sube" data-param="credito" data-default="Material: Despacho del diputado Nombre Apellido" data-ocultar-si-vacio>Material: Despacho del diputado Nombre Apellido</div>
+      <div class="videomarco__credito anim-sube" data-param="credito" data-default="Material: {{organizacion}}" data-ocultar-si-vacio>Material: {{organizacion}}</div>
     </div>
   </div>
   <script src="../_base/obs.js"></script>

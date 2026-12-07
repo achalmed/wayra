@@ -15,8 +15,9 @@ esquina o franja. El operador **apila** fuentes, no las reposiciona.
 
 ## Uso
 
-1. Abre **`index.html`**: es el panel de control; muestra todas las piezas, deja escribir los textos y **copia la
-   URL lista para OBS**.
+1. Abre el **Kit de transmisiones** en Qillqa (o Wayra sola): el panel muestra todas las piezas por categoría, deja
+   escribir los textos y **copia la URL lista para OBS**. Su lista de piezas, con sus campos y sus textos de ejemplo,
+   es `catalogo.json`: una pieza nueva se agrega ahí.
 2. En OBS: **Fuentes → ➕ → Navegador**; «Archivo local» con el `.html`, o la **URL** copiada del panel (mejor
    para rótulos con textos propios). **Ancho `1920` · Alto `1080`**, encima de la cámara.
 3. Activa «Actualizar el navegador cuando la escena se active» para que las animaciones de entrada se repitan.
@@ -46,7 +47,7 @@ esquina o franja. El operador **apila** fuentes, no las reposiciona.
 ### 🏷️ Rótulos / lower thirds (`rotulos/`) — identifican, se rellenan por URL
 | Pieza | Para qué | Parámetros de URL |
 |---|---|---|
-| `diputado.html` | Identifica a Nombre Apellido | `kicker`, `nombre`, `rol`, `quechua` |
+| `diputado.html` | Identifica al titular (nombre y cargo, del perfil) | `kicker`, `nombre`, `rol`, `quechua` |
 | `entrevistado.html` | Identifica a cualquier persona | `kicker`, `nombre`, `rol` |
 | `ubicacion.html` | Lugar + nombre del evento | `kicker`, `lugar`, `evento` |
 | `tema.html` | Eje temático (Educación, Salud…) | `kicker`, `tema`, `bajada` |
@@ -93,7 +94,7 @@ los rótulos y tarjetas como fuentes ocultas que se muestran con el «ojito»), 
 
 | carpeta o archivo | qué es |
 |---|---|
-| `index.html` | panel de control: piezas, textos y URL para OBS |
+| `catalogo.json` | las piezas del panel (en Qillqa, Kit de transmisiones): archivo, categoría, campos y textos de ejemplo |
 | `_base/obs.css` · `_base/obs.js` | estilos del kit (heredan de `tokens.css`) · parámetros por URL, reloj, ticker, cuenta regresiva |
 | `pantallas/` · `overlays/` · `rotulos/` · `tarjetas/` | las piezas del inventario |
 
@@ -102,4 +103,8 @@ los rótulos y tarjetas como fuentes ocultas que se muestran con el «ojito»), 
 - Las tipografías llegan de Google Fonts: sin conexión, caen al respaldo de los tokens (Arial, Calibri) y se ven
   algo distintas.
 - El arte del sello no está en el repo: `overlays/sello.html` lo recibe por la URL desde el perfil.
+- Ninguna pieza escribe lo de la entidad: el titular, el cargo, la organización, la región, la sede y el lema son
+  marcadores `{{titular}}`, `{{cargo}}`, `{{organizacion}}`, `{{region}}`, `{{sede}}`, `{{lema}}` que `_base/obs.js`
+  llena con `GET /api/obs/perfil` (el perfil de marca, `IDENTIDAD_PERFIL`); lo que llega por la URL manda. Sin
+  servidor ni perfil salen los neutros. Mientras llegan (1,5 s como mucho), la pieza espera oculta y sin animar.
 - Para cambiar un texto en vivo se cambia la URL de la fuente y se pulsa «Actualizar» en sus propiedades.

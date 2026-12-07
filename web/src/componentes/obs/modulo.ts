@@ -5,9 +5,15 @@
  * tres editores.
  *
  * Rótulos, tarjetas, overlays y pantallas para las transmisiones: cada pieza es una página que OBS carga como Fuente de
- * navegador (1920×1080), con sus textos en la URL. La pantalla muestra el panel del kit, que arma y copia esa URL.
+ * navegador (1920×1080), con sus textos en la URL. Desde el 2026-10-27 la pantalla es del anfitrión (no un marco): sus
+ * opciones son las cuatro categorías del catálogo (`kit/catalogo.json`), por la consulta (`?cat=`).
  */
+import TuneOutlinedIcon from '@mui/icons-material/TuneOutlined'
 import VideocamOutlinedIcon from '@mui/icons-material/VideocamOutlined'
+import SlideshowOutlinedIcon from '@mui/icons-material/SlideshowOutlined'
+import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined'
+import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined'
+import ViewCarouselOutlinedIcon from '@mui/icons-material/ViewCarouselOutlined'
 import { definirModuloWeb } from '@qillqa/tiqsi'
 
 export const WAYRA = definirModuloWeb({
@@ -16,9 +22,13 @@ export const WAYRA = definirModuloWeb({
   corto: 'OBS',
   ruta: '/transmisiones',
   icono: VideocamOutlinedIcon,
-  descripcion: 'Rótulos, tarjetas y overlays para transmitir con OBS: se arma la pieza y se copia su enlace.',
+  descripcion: 'Rótulos, tarjetas y overlays para transmitir con OBS y una cabina para publicar cambios en vivo.',
   opciones: [
-    { etiqueta: 'Panel', ruta: '/transmisiones', icono: VideocamOutlinedIcon, ayuda: 'Todas las piezas, con sus textos y el enlace para OBS' },
+    { etiqueta: 'Cabina de radio', ruta: '/transmisiones?cat=cabina', icono: TuneOutlinedIcon, ayuda: 'Mando de OBS, rótulos, tarjetas, modo radio y videos, en vivo' },
+    { etiqueta: 'Pantallas', ruta: '/transmisiones', icono: SlideshowOutlinedIcon, ayuda: 'Escenas de espera, pausa, cierre y portada' },
+    { etiqueta: 'Overlays', ruta: '/transmisiones?cat=overlays', icono: LayersOutlinedIcon, ayuda: 'Marco, «En vivo», mosca, reloj y cintillo sobre el video' },
+    { etiqueta: 'Rótulos', ruta: '/transmisiones?cat=rotulos', icono: BadgeOutlinedIcon, ayuda: 'Quién habla, desde dónde y de qué tema' },
+    { etiqueta: 'Tarjetas', ruta: '/transmisiones?cat=tarjetas', icono: ViewCarouselOutlinedIcon, ayuda: 'Última hora, cita, dato, proyecto de ley y pregunta' },
   ],
   cargar: () => import('../../paginas/Transmisiones'),
 })

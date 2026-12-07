@@ -14,7 +14,7 @@
   Parámetros de URL (hasta 6 mensajes; los vacíos se ocultan):
     ?etq=INFORMA
     &t1=Primer mensaje&t2=Segundo mensaje&t3=...&t4=...&t5=...&t6=...
-  Ejemplo: ticker.html?etq=AGENDA&t1=Hoy 4 p.m. audiencia pública en Huanta
+  Ejemplo: ticker.html?etq=AGENDA&t1=Hoy 4 p.m. audiencia pública en la sede
 -->
 <body>
   <div class="escena escena--overlay">
@@ -22,8 +22,8 @@
       <div class="ticker__etq"><span class="punto"></span><span data-param="etq" data-default="INFORMA">INFORMA</span></div>
       <div class="ticker__pista">
         <div class="ticker__track">
-          <span class="ticker__item" data-param="t1" data-default="Despacho del diputado Nombre Apellido — Región" data-ocultar-si-vacio>Despacho del diputado Nombre Apellido — Región</span>
-          <span class="ticker__item" data-param="t2" data-default="Lema de la entidad" data-ocultar-si-vacio>Lema de la entidad</span>
+          <span class="ticker__item" data-param="t1" data-default="{{organizacion}} · {{region}}" data-ocultar-si-vacio>{{organizacion}} · {{region}}</span>
+          <span class="ticker__item" data-param="t2" data-default="{{lema}}" data-ocultar-si-vacio>{{lema}}</span>
           <span class="ticker__item" data-param="t3" data-default="" data-ocultar-si-vacio></span>
           <span class="ticker__item" data-param="t4" data-default="" data-ocultar-si-vacio></span>
           <span class="ticker__item" data-param="t5" data-default="" data-ocultar-si-vacio></span>

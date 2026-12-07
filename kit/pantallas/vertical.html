@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Overlay · Vertical (TikTok)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+<style>
+  /* VERTICAL (1080 × 1920) para TikTok y otros en vivo de celular: dos franjas de marca y, entre ellas, una ventana
+     16:9 transparente (de y=656 a y=1264) donde OBS pone el programa tal cual sale en horizontal. */
+  /* Clases propias (vfrase…): la hoja común ya tiene .frase, la de 1560 px de la tarjeta horizontal. */
+  html, body { width: 1080px; height: 1920px; }
+  .vertical { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--neutral-100); }
+  .franja { position: absolute; left: 0; right: 0; background: var(--bg-tinta); display: flex; flex-direction: column;
+            padding: 0 72px; }
+  .franja--arriba { top: 0; height: 656px; justify-content: flex-end; padding-bottom: 56px; gap: 22px; }
+  .franja--abajo { top: 1264px; height: 656px; justify-content: flex-start; padding-top: 56px; gap: 20px; }
+  .franja::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06;
+                    background-image: radial-gradient(currentColor 2.5px, transparent 2.6px); background-size: 48px 48px; }
+  .vivo { align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px;
+          border-radius: var(--radius-full); background: var(--brand-primary); font-family: var(--font-display);
+          font-weight: 800; font-size: 34px; letter-spacing: .14em; }
+  .vivo i { width: 16px; height: 16px; border-radius: 50%; background: var(--neutral-100); animation: latido 1.4s infinite; }
+  @keyframes latido { 50% { opacity: .25; } }
+  .titulo { font-family: var(--font-display); font-weight: 900; font-size: 104px; line-height: 1; margin: 0; }
+  .sub { font-family: var(--font-display); font-weight: 600; font-size: 40px; margin: 0; color: var(--neutral-400); }
+  .linea { position: absolute; left: 0; right: 0; height: 8px; background: var(--brand-secondary); }
+  .linea--arriba { top: 648px; } .linea--abajo { top: 1264px; }
+  .pie { font-family: var(--font-display); font-weight: 800; font-size: 52px; line-height: 1.12; margin: 0; }
+  .pie small { display: block; margin-top: 18px; font-weight: 600; font-size: 34px; color: var(--neutral-400); }
+  .retrato-v { position: absolute; right: 30px; bottom: 0; height: 600px; max-width: 470px; object-fit: contain;
+               object-position: bottom right; }
+  .vertical:has(.retrato-v[src]) .pie { padding-right: 440px; }
+  /* La consigna de la marca, en una placa clara al pie (su letra es oscura). */
+  .consigna-v { margin-top: auto; margin-bottom: 64px; align-self: flex-start; width: 620px; height: auto;
+                padding: 18px 30px; border-radius: 22px; background: var(--neutral-100); box-sizing: content-box; }
+  .con-frase .retrato-v, .con-frase .consigna-v { display: none !important; }
+  .vfrase { display: none; }
+  .con-frase .vfrase { display: block; }
+  .con-frase .pie { display: none; }
+  .vfrase__texto { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 1.08; margin: 0;
+                  border-left: 12px solid var(--brand-secondary); padding-left: 30px; }
+  .vfrase__autor { margin: 22px 0 0 42px; font-family: var(--font-body); font-weight: 700; font-size: 30px;
+                  letter-spacing: .06em; text-transform: uppercase; color: var(--puka-100); }
+</style>
+</head>
+<!--
+  VERTICAL (TikTok). Va en el lienzo vertical de OBS, encima del programa (que se pone en la ventana del centro).
+  Arriba, «EN VIVO», el título y con quién; abajo, la FRASE EN GRANDE que la cabina tenga publicada (la misma de
+  tarjetas/frase.html) o, si no hay, una invitación a comentar.
+  Parámetros de URL:
+    ?titulo=Nombre del programa&sub=Con quién&pie=Escribe tu pregunta en los comentarios&pie2=Teléfonos o redes
+    &retrato=retrato/archivo.png (imagen de la carpeta de marca de Wayra; se oculta cuando sale la frase)
+    &consigna=logo/archivo.png (la consigna de la marca, en una placa clara al pie; también se oculta con la frase)
+  Si las escenas del programa ya muestran al titular, mejor la consigna que el retrato: no sale dos veces.
+-->
+<body>
+  <div class="vertical" id="vertical">
+    <div class="franja franja--arriba">
+      <span class="vivo"><i></i>EN VIVO</span>
+      <h1 class="titulo" data-param="titulo" data-default="Título del programa">Título del programa</h1>
+      <p class="sub" data-param="sub" data-default="Con {{titular}}" data-ocultar-si-vacio>Con {{titular}}</p>
+    </div>
+    <div class="linea linea--arriba"></div>
+    <div class="linea linea--abajo"></div>
+    <div class="franja franja--abajo">
+      <p class="pie"><span data-param="pie" data-default="Escribe tu pregunta en los comentarios">Escribe tu pregunta en los comentarios</span>
+        <small data-param="pie2" data-default="" data-ocultar-si-vacio></small></p>
+      <img class="retrato-v" data-param="retrato" data-marca data-default="" alt="">
+      <img class="consigna-v" data-param="consigna" data-marca data-ranura="consigna" data-default="" alt="">
+      <div class="vfrase">
+        <p class="vfrase__texto" id="frase-texto"></p>
+        <p class="vfrase__autor" id="frase-autor"></p>
+      </div>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+  <script>
+    // La frase en grande de la cabina, también aquí (se consulta cada segundo, como cada pieza en vivo).
+    (function () {
+      var ruta = location.pathname.match(/^(.*)\/video\/obs-studio\//);
+      if (!ruta || !/^https?:$/.test(location.protocol)) return;
+      var caja = document.getElementById("vertical"), revision;
+      function consultar() {
+        fetch(ruta[1] + "/cabina/frase", { cache: "no-store" }).then(function (r) { return r.json(); })
+          .then(function (e) {
+            if (e.revision === revision) return;
+            revision = e.revision;
+            var hay = e.visible && e.campos && e.campos.texto;
+            document.getElementById("frase-texto").textContent = hay ? e.campos.texto : "";
+            document.getElementById("frase-autor").textContent = hay ? (e.campos.autor || "") : "";
+            caja.classList.toggle("con-frase", !!hay);
+          }).catch(function () { /* un corte conserva lo que había */ })
+          .finally(function () { setTimeout(consultar, 1000); });
+      }
+      consultar();
+    })();
+  </script>
+</body>
+</html>

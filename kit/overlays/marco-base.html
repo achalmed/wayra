@@ -14,7 +14,7 @@
   Mosca arriba-derecha + franja de firma innegociable abajo.
   Añade encima en-vivo.html / ticker.html / un rótulo según el momento.
   Parámetros de URL:
-    ?cargo=Cargo o circunscripción
+    ?cargo={{cargo}}
     &redes=facebook.com/usuario   (déjalo vacío para ocultarlo)
 -->
 <body>
@@ -27,7 +27,7 @@
     <div class="firma-video anim-sube">
       <span class="firma-video__marca">
         <span class="wordmark" style="font-size:30px">APELLIDO<span class="punto"></span></span>
-        <span class="firma-video__cargo" data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</span>
+        <span class="firma-video__cargo" data-param="cargo" data-default="{{cargo}}">{{cargo}}</span>
       </span>
       <span class="firma-video__redes">
         <span data-param="redes" data-default="" data-ocultar-si-vacio></span>

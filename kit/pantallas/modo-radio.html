@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pantalla · Modo radio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/obs.css">
+</head>
+<!--
+  MODO RADIO (pantalla completa, opaca). Cubre el video del invitado cuando solo llega su audio (cámara apagada, mala
+  conexión, llamada por teléfono): título del programa, con quién y unas ondas de sonido. Va EN CADA escena del
+  invitado, encima de su video y debajo de los rótulos; con la cabina (?cabina=modo_radio) se enciende y se apaga sin
+  tocar OBS: apagada no se ve y deja ver el video.
+  Parámetros de URL:
+    ?kicker=Programa de radio · En vivo&titulo=Nombre del programa&sub=Con quién&retrato=retrato/archivo.png
+    (el retrato es una imagen de la carpeta de marca de Wayra, WAYRA_MARCA)
+-->
+<body>
+  <div class="escena escena--full m-tinta fondo-puntos">
+    <div class="punto-gigante anim-respira"></div>
+    <div class="standby standby--radio">
+      <span class="standby__kicker anim-aparece"><span class="punto"></span><span data-param="kicker" data-default="PROGRAMA DE RADIO · EN VIVO">PROGRAMA DE RADIO · EN VIVO</span></span>
+      <h1 class="standby__titulo anim-sube" data-param="titulo" data-default="Título del programa">Título del programa</h1>
+      <p class="standby__sub anim-sube d1" data-param="sub" data-default="Con {{titular}}" data-ocultar-si-vacio>Con {{titular}}</p>
+    </div>
+    <img class="retrato-radio anim-sube d1" data-param="retrato" data-marca data-ranura="retrato" data-default="" alt="">
+    <div class="ondas" aria-hidden="true">
+      <i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i>
+      <i style="animation-delay:-.8s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.6s"></i>
+      <i style="animation-delay:-.4s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.15s"></i>
+      <i style="animation-delay:-.7s"></i><i style="animation-delay:-.35s"></i><i style="animation-delay:-.55s"></i>
+    </div>
+  </div>
+  <script src="../_base/obs.js"></script>
+</body>
+</html>

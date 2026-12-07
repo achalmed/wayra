@@ -22,7 +22,7 @@
   <div class="escena escena--full m-tinta fondo-puntos">
     <div class="punto-gigante punto-gigante--tl anim-respira"></div>
     <div class="standby">
-      <span class="standby__kicker anim-aparece"><span class="punto punto--qillu"></span><span>Despacho del diputado Nombre Apellido</span></span>
+      <span class="standby__kicker anim-aparece"><span class="punto punto--qillu"></span><span>{{organizacion}}</span></span>
       <h1 class="standby__titulo anim-sube" data-param="titulo" data-default="Síguenos">Síguenos</h1>
       <p class="standby__sub anim-sube d1" data-param="sub" data-default="Sigue el trabajo por la región" data-ocultar-si-vacio>Sigue el trabajo por la región</p>
       <div class="standby__redes anim-sube d2" style="flex-direction:column;align-items:flex-start;gap:22px;font-size:40px">
@@ -34,7 +34,7 @@
     </div>
     <div class="standby__firma">
       <span class="standby__firma-marca"><span class="wordmark on-dark" style="font-size:34px">APELLIDO<span class="punto punto--qillu"></span></span></span>
-      <span class="standby__firma-cargo" data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</span>
+      <span class="standby__firma-cargo" data-param="cargo" data-default="{{cargo}}">{{cargo}}</span>
     </div>
   </div>
   <script src="../_base/obs.js"></script>

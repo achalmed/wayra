@@ -12,15 +12,15 @@
   MOSCA DE CANAL con nombre (logo persistente arriba-derecha).
   Úsalo cuando quieras identidad en pantalla SIN la franja de firma inferior.
   Parámetros de URL:
-    ?cargo=Cargo o circunscripción
+    ?cargo={{cargo}}
 -->
 <body>
   <div class="escena escena--overlay">
     <div class="bug anim-escala">
       <span class="monograma">A<i></i></span>
       <span class="bug__txt">
-        <b>Nombre Apellido</b>
-        <small data-param="cargo" data-default="Cargo o circunscripción">Cargo o circunscripción</small>
+        <b>{{titular}}</b>
+        <small data-param="cargo" data-default="{{cargo}}">{{cargo}}</small>
       </span>
     </div>
   </div>

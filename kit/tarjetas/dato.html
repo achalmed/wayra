@@ -10,15 +10,17 @@
 </head>
 <!--
   EL DATO — estadística sobre el video (abajo-derecha). Serie insignia del
-  despacho. REGLA DURA: ningún dato sin fuente visible.
+  despacho. REGLA DURA: ningún dato sin fuente visible, y la fuente en APA 7
+  entera (2026-11-16, qillqa/docs/decisiones.md §Toda fuente, en APA 7): autor
+  con su nombre, (año), título entre asteriscos (sale en cursiva) y la URL.
   Parámetros de URL:
     ?kicker=EL DATO DE LA REGIÓN
     &cifra=63%
     &label=de escuelas rurales sin acceso a internet
-    &fuente=Fuente: INEI, 2023
+    &fuente=Fuente: Instituto Nacional de Estadística e Informática. (2025). *Encuesta Nacional de Hogares (ENAHO)* [Conjunto de datos]. https://proyectos.inei.gob.pe/microdatos/
     &llenas=6&total=10        (micro-barras de proporción)
     &modo=claro              (claro | tinta)
-  Ejemplo: dato.html?cifra=1 de cada 4&label=niños deja la escuela en zonas rurales&fuente=Fuente: MINEDU 2024
+  Ejemplo: dato.html?cifra=1 de cada 4&label=niños deja la escuela en zonas rurales&fuente=Fuente: Ministerio de Educación. (2025). *Título del informe*. https://…
 -->
 <body>
   <div class="escena escena--overlay">
@@ -28,7 +30,7 @@
         <p class="dato-tv__cifra" data-param="cifra" data-default="63%">63%</p>
         <p class="dato-tv__label" data-param="label" data-default="Describe brevemente qué mide la cifra">Describe brevemente qué mide la cifra</p>
         <div class="dato-tv__barras" id="barras"></div>
-        <p class="dato-tv__fuente" data-param="fuente" data-default="Fuente: (indica siempre la fuente)">Fuente: (indica siempre la fuente)</p>
+        <p class="dato-tv__fuente" data-param="fuente" data-default="Fuente: (la referencia APA 7: autor, año, título y URL)">Fuente: (la referencia APA 7: autor, año, título y URL)</p>
       </div>
     </div>
   </div>
@@ -40,6 +42,20 @@
     var cont = document.getElementById("barras");
     for (var i=0;i<total;i++){ var b=document.createElement("i"); if(i<llenas)b.className="on"; cont.appendChild(b); }
     if (qp("modo","claro")==="tinta") document.getElementById("dato").classList.add("dato-tv--tinta");
+    // El título de la referencia, entre asteriscos, en cursiva (APA 7; 2026-11-16). obs.js llena el texto cuando llegan
+    // los textos del perfil: se mira cada cambio y se arma con nodos (nada de la URL entra como HTML).
+    var fuente = document.querySelector(".dato-tv__fuente");
+    function cursiva() {
+      var t = fuente.textContent;
+      if (!/\*[^*]+\*/.test(t)) return;
+      fuente.textContent = "";
+      t.split(/(\*[^*]+\*)/).forEach(function (x) {
+        if (/^\*[^*]+\*$/.test(x)) { var i = document.createElement("i"); i.textContent = x.slice(1, -1); fuente.appendChild(i); }
+        else if (x) fuente.appendChild(document.createTextNode(x));
+      });
+    }
+    new MutationObserver(cursiva).observe(fuente, {childList: true, characterData: true, subtree: true});
+    cursiva();
   </script>
 </body>
 </html>

@@ -1,0 +1,734 @@
+{
+  "categorias": [
+    {
+      "nombre": "Pantallas",
+      "descripcion": "Ocupan toda la pantalla (fondo opaco). Úsalas como escenas de espera o transición."
+    },
+    {
+      "nombre": "Overlays",
+      "descripcion": "Elementos transparentes que van SIEMPRE encima del video durante la transmisión."
+    },
+    {
+      "nombre": "Rótulos",
+      "descripcion": "Lower thirds para identificar personas, lugares y temas. Se rellenan por la URL."
+    },
+    {
+      "nombre": "Tarjetas",
+      "descripcion": "Gráficos de contenido que aparecen sobre el video en momentos puntuales."
+    }
+  ],
+  "piezas": [
+    {
+      "categoria": "Pantallas",
+      "archivo": "pantallas/en-breve.html",
+      "titulo": "En breve comenzamos",
+      "descripcion": "Standby de apertura con reloj en vivo o cuenta regresiva.",
+      "pantalla": true,
+      "campos": [
+        {
+          "clave": "evento",
+          "etiqueta": "Evento",
+          "ejemplo": "Conferencia de prensa de la entidad"
+        },
+        {
+          "clave": "cuenta",
+          "etiqueta": "Cuenta MM:SS",
+          "ejemplo": "5:00"
+        }
+      ]
+    },
+    {
+      "categoria": "Pantallas",
+      "archivo": "pantallas/pausa.html",
+      "titulo": "Pausa",
+      "descripcion": "«Regresamos en breve» para pausas dentro de la transmisión.",
+      "pantalla": true,
+      "campos": [
+        {
+          "clave": "titulo",
+          "etiqueta": "Título",
+          "ejemplo": "Regresamos en breve"
+        },
+        {
+          "clave": "sub",
+          "etiqueta": "Bajada",
+          "ejemplo": "Gracias por tu paciencia"
+        }
+      ]
+    },
+    {
+      "categoria": "Pantallas",
+      "archivo": "pantallas/problemas-tecnicos.html",
+      "titulo": "Problemas técnicos",
+      "descripcion": "Interrupción técnica, con ícono de aviso + texto.",
+      "pantalla": true,
+      "campos": [
+        {
+          "clave": "titulo",
+          "etiqueta": "Título",
+          "ejemplo": "Estamos resolviendo un problema técnico"
+        },
+        {
+          "clave": "sub",
+          "etiqueta": "Bajada",
+          "ejemplo": "Volvemos en unos minutos. Gracias por tu paciencia."
+        }
+      ]
+    },
+    {
+      "categoria": "Pantallas",
+      "archivo": "pantallas/cierre.html",
+      "titulo": "Cierre de transmisión",
+      "descripcion": "Despedida con redes sociales.",
+      "pantalla": true,
+      "campos": [
+        {
+          "clave": "titulo",
+          "etiqueta": "Título",
+          "ejemplo": "Gracias por acompañarnos"
+        },
+        {
+          "clave": "sub",
+          "etiqueta": "Bajada",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "red1",
+          "etiqueta": "Red 1",
+          "ejemplo": "facebook.com/usuario"
+        },
+        {
+          "clave": "red2",
+          "etiqueta": "Red 2",
+          "ejemplo": ""
+        },
+        {
+          "clave": "red3",
+          "etiqueta": "Red 3",
+          "ejemplo": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Pantallas",
+      "archivo": "pantallas/portada.html",
+      "titulo": "Portada del evento",
+      "descripcion": "Título de apertura para cualquier acto. Modo de color configurable.",
+      "pantalla": true,
+      "campos": [
+        {
+          "clave": "acto",
+          "etiqueta": "Tipo de acto",
+          "ejemplo": "Conferencia de prensa"
+        },
+        {
+          "clave": "titulo",
+          "etiqueta": "Título",
+          "ejemplo": "Título del evento"
+        },
+        {
+          "clave": "meta",
+          "etiqueta": "Fecha · Lugar",
+          "ejemplo": "8 de agosto · Ciudad, Región"
+        },
+        {
+          "clave": "modo",
+          "etiqueta": "Modo",
+          "opciones": [
+            "papel",
+            "rojo",
+            "tinta",
+            "vino"
+          ]
+        }
+      ]
+    },
+    {
+      "categoria": "Pantallas",
+      "archivo": "pantallas/contacto.html",
+      "titulo": "Contacto y redes",
+      "descripcion": "Pantalla grande de canales y contacto.",
+      "pantalla": true,
+      "campos": [
+        {
+          "clave": "titulo",
+          "etiqueta": "Título",
+          "ejemplo": "Síguenos"
+        },
+        {
+          "clave": "sub",
+          "etiqueta": "Bajada",
+          "ejemplo": "Sigue el trabajo por la región"
+        },
+        {
+          "clave": "red1",
+          "etiqueta": "Red 1",
+          "ejemplo": "Facebook: facebook.com/usuario"
+        },
+        {
+          "clave": "red2",
+          "etiqueta": "Red 2",
+          "ejemplo": "TikTok: @usuario"
+        },
+        {
+          "clave": "red3",
+          "etiqueta": "Red 3",
+          "ejemplo": ""
+        },
+        {
+          "clave": "red4",
+          "etiqueta": "Red 4",
+          "ejemplo": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Pantallas",
+      "archivo": "pantallas/modo-radio.html",
+      "titulo": "Modo radio",
+      "descripcion": "Cubre el video del invitado cuando solo llega su audio. Con la cabina se enciende y se apaga en vivo.",
+      "pantalla": true,
+      "campos": [
+        {
+          "clave": "kicker",
+          "etiqueta": "Antetítulo",
+          "ejemplo": "PROGRAMA DE RADIO · EN VIVO"
+        },
+        {
+          "clave": "titulo",
+          "etiqueta": "Título",
+          "ejemplo": "Nombre del programa"
+        },
+        {
+          "clave": "sub",
+          "etiqueta": "Con quién",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "retrato",
+          "etiqueta": "Retrato (imagen de marca)",
+          "ejemplo": "",
+          "ayuda": "Ruta dentro de la carpeta de marca, p. ej. retrato/foto.png. Vacío, sin retrato."
+        }
+      ]
+    },
+    {
+      "categoria": "Overlays",
+      "archivo": "overlays/marco-base.html",
+      "titulo": "Marco base (frame)",
+      "descripcion": "Mosca de marca + franja de firma. Base para CUALQUIER cobertura.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "cargo",
+          "etiqueta": "Cargo",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "redes",
+          "etiqueta": "Redes",
+          "ejemplo": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Overlays",
+      "archivo": "overlays/en-vivo.html",
+      "titulo": "Indicador EN VIVO",
+      "descripcion": "Punto rojo pulsante. Añádelo cuando estés en directo.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "texto",
+          "etiqueta": "Texto",
+          "ejemplo": "EN VIVO"
+        },
+        {
+          "clave": "modo",
+          "etiqueta": "Modo",
+          "opciones": [
+            "vivo",
+            "grabando"
+          ]
+        }
+      ]
+    },
+    {
+      "categoria": "Overlays",
+      "archivo": "overlays/logo-bug.html",
+      "titulo": "Mosca / logo",
+      "descripcion": "Logo persistente en esquina, sin la franja inferior.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "cargo",
+          "etiqueta": "Cargo",
+          "ejemplo": "",
+          "perfil": true
+        }
+      ]
+    },
+    {
+      "categoria": "Overlays",
+      "archivo": "overlays/sello.html",
+      "titulo": "Sello de la entidad (mosca)",
+      "descripcion": "El sello del perfil fijo en una esquina; mono o a color. El arte llega del perfil (rutas.sello, rutas.sello_color).",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "arte",
+          "etiqueta": "Arte (ruta del perfil)",
+          "ejemplo": "file:///ruta/al/perfil/obs/sello.png"
+        },
+        {
+          "clave": "arte_color",
+          "etiqueta": "Arte a color (ruta del perfil)",
+          "ejemplo": ""
+        },
+        {
+          "clave": "estilo",
+          "etiqueta": "Estilo",
+          "opciones": [
+            "placa",
+            "blanco",
+            "tinta",
+            "color",
+            "color-placa"
+          ]
+        },
+        {
+          "clave": "pos",
+          "etiqueta": "Posición",
+          "opciones": [
+            "sup-der",
+            "sup-izq",
+            "inf-der",
+            "inf-izq"
+          ]
+        },
+        {
+          "clave": "ancho",
+          "etiqueta": "Ancho (px)",
+          "ejemplo": "300"
+        }
+      ]
+    },
+    {
+      "categoria": "Overlays",
+      "archivo": "overlays/reloj.html",
+      "titulo": "Reloj y fecha",
+      "descripcion": "Reloj en vivo con la hora del computador de OBS.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "pos",
+          "etiqueta": "Posición",
+          "opciones": [
+            "arriba",
+            "abajo"
+          ]
+        },
+        {
+          "clave": "seg",
+          "etiqueta": "Segundos",
+          "opciones": [
+            "no",
+            "si"
+          ]
+        }
+      ]
+    },
+    {
+      "categoria": "Overlays",
+      "archivo": "overlays/ticker.html",
+      "titulo": "Ticker / cintillo",
+      "descripcion": "Franja inferior con mensajes que corren en bucle.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "etq",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "INFORMA"
+        },
+        {
+          "clave": "t1",
+          "etiqueta": "Mensaje 1",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "t2",
+          "etiqueta": "Mensaje 2",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "t3",
+          "etiqueta": "Mensaje 3",
+          "ejemplo": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Overlays",
+      "archivo": "pantallas/vertical.html",
+      "titulo": "Vertical (TikTok)",
+      "descripcion": "Para el lienzo vertical: franjas de marca arriba y abajo y una ventana 16:9 al centro donde va el programa; abajo sale en grande la frase que publique la cabina.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "titulo",
+          "etiqueta": "Título",
+          "ejemplo": "Nombre del programa"
+        },
+        {
+          "clave": "sub",
+          "etiqueta": "Con quién",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "pie",
+          "etiqueta": "Invitación",
+          "ejemplo": "Escribe tu pregunta en los comentarios"
+        },
+        {
+          "clave": "pie2",
+          "etiqueta": "Teléfonos o redes",
+          "ejemplo": ""
+        },
+        {
+          "clave": "retrato",
+          "etiqueta": "Retrato (imagen de marca)",
+          "ejemplo": "",
+          "ayuda": "Ruta dentro de la carpeta de marca, p. ej. retrato/foto.png. Vacío, sin retrato."
+        },
+        {
+          "clave": "consigna",
+          "etiqueta": "Consigna (imagen de marca)",
+          "ejemplo": "",
+          "ayuda": "Ruta dentro de la carpeta de marca, p. ej. logo/consigna.png; sale en una placa clara al pie. Vacío, sin consigna."
+        }
+      ]
+    },
+    {
+      "categoria": "Rótulos",
+      "archivo": "rotulos/diputado.html",
+      "titulo": "Rótulo del diputado",
+      "descripcion": "Identifica al titular en cámara: nombre y cargo, del perfil de marca.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "kicker",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "EN VIVO"
+        },
+        {
+          "clave": "nombre",
+          "etiqueta": "Nombre",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "rol",
+          "etiqueta": "Cargo",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "quechua",
+          "etiqueta": "Quechua",
+          "ejemplo": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Rótulos",
+      "archivo": "rotulos/entrevistado.html",
+      "titulo": "Rótulo de entrevistado",
+      "descripcion": "Identifica a cualquier persona: ciudadano, dirigente, autoridad.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "kicker",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "PARTICIPA"
+        },
+        {
+          "clave": "nombre",
+          "etiqueta": "Nombre",
+          "ejemplo": "MARÍA QUISPE HUAMÁN"
+        },
+        {
+          "clave": "rol",
+          "etiqueta": "Cargo",
+          "ejemplo": "Presidenta · JASS de Quinua"
+        }
+      ]
+    },
+    {
+      "categoria": "Rótulos",
+      "archivo": "rotulos/ubicacion.html",
+      "titulo": "Ubicación y evento",
+      "descripcion": "Sitúa la transmisión: dónde y qué acto es.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "kicker",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "DESDE"
+        },
+        {
+          "clave": "lugar",
+          "etiqueta": "Lugar",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "evento",
+          "etiqueta": "Evento",
+          "ejemplo": "Diálogo con juntas de regantes"
+        }
+      ]
+    },
+    {
+      "categoria": "Rótulos",
+      "archivo": "rotulos/tema.html",
+      "titulo": "Tema / sección",
+      "descripcion": "Marca el eje temático (Educación, Salud, Fiscalización…).",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "kicker",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "TEMA"
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "ejemplo": "EDUCACIÓN"
+        },
+        {
+          "clave": "bajada",
+          "etiqueta": "Bajada",
+          "ejemplo": "Prioridad de la entidad"
+        }
+      ]
+    },
+    {
+      "categoria": "Tarjetas",
+      "archivo": "tarjetas/breaking.html",
+      "titulo": "Última hora / comunicado",
+      "descripcion": "Banner ancho para noticias, comunicados y anuncios.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "etq",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "ÚLTIMA HORA"
+        },
+        {
+          "clave": "subetq",
+          "etiqueta": "Sub-etiqueta",
+          "ejemplo": "",
+          "perfil": true
+        },
+        {
+          "clave": "titular",
+          "etiqueta": "Titular",
+          "ejemplo": "Escribe aquí el anuncio principal"
+        },
+        {
+          "clave": "sub",
+          "etiqueta": "Bajada",
+          "ejemplo": ""
+        },
+        {
+          "clave": "modo",
+          "etiqueta": "Modo",
+          "opciones": [
+            "puka",
+            "vino",
+            "amarillo"
+          ]
+        }
+      ]
+    },
+    {
+      "categoria": "Tarjetas",
+      "archivo": "tarjetas/cita.html",
+      "titulo": "Cita / frase",
+      "descripcion": "Resalta una frase clave del diputado o de un participante.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "texto",
+          "etiqueta": "Frase",
+          "ejemplo": "La educación es la primera prioridad de la región"
+        },
+        {
+          "clave": "autor",
+          "etiqueta": "Autor",
+          "ejemplo": "",
+          "perfil": true
+        }
+      ]
+    },
+    {
+      "categoria": "Tarjetas",
+      "archivo": "tarjetas/dato.html",
+      "titulo": "El Dato",
+      "descripcion": "Estadística con fuente obligatoria y micro-barras.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "kicker",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "EL DATO DE LA REGIÓN"
+        },
+        {
+          "clave": "cifra",
+          "etiqueta": "Cifra",
+          "ejemplo": "63%"
+        },
+        {
+          "clave": "label",
+          "etiqueta": "Descripción",
+          "ejemplo": "de escuelas rurales sin acceso a internet"
+        },
+        {
+          "clave": "fuente",
+          "etiqueta": "Fuente (APA 7)",
+          "ejemplo": "Fuente: Instituto Nacional de Estadística e Informática. (2025). *Encuesta Nacional de Hogares (ENAHO)* [Conjunto de datos]. https://proyectos.inei.gob.pe/microdatos/",
+          "apa": true,
+          "ayuda": "Referencia APA 7 entera: autor (el nombre de la institución, no la sigla), el año entre paréntesis, el título entre asteriscos (sale en cursiva) y la URL."
+        },
+        {
+          "clave": "llenas",
+          "etiqueta": "Barras llenas",
+          "ejemplo": "6"
+        },
+        {
+          "clave": "total",
+          "etiqueta": "Barras total",
+          "ejemplo": "10"
+        }
+      ]
+    },
+    {
+      "categoria": "Tarjetas",
+      "archivo": "tarjetas/proyecto-ley.html",
+      "titulo": "Proyecto de ley",
+      "descripcion": "Presenta una iniciativa y su estado en el trámite.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "estado",
+          "etiqueta": "Estado",
+          "ejemplo": "EN DEBATE"
+        },
+        {
+          "clave": "kicker",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "PROYECTO DE LEY"
+        },
+        {
+          "clave": "titulo",
+          "etiqueta": "Título",
+          "ejemplo": "Acceso a internet en escuelas rurales"
+        },
+        {
+          "clave": "meta",
+          "etiqueta": "Meta",
+          "ejemplo": "N.° 00123/2026-CR · Comisión de Educación"
+        }
+      ]
+    },
+    {
+      "categoria": "Tarjetas",
+      "archivo": "tarjetas/pregunta.html",
+      "titulo": "Tarjeta de pregunta",
+      "descripcion": "Muestra en pantalla la pregunta que se responde.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "etq",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "LA PREGUNTA"
+        },
+        {
+          "clave": "texto",
+          "etiqueta": "Pregunta",
+          "ejemplo": "¿Qué hará el despacho por la educación rural?"
+        }
+      ]
+    },
+    {
+      "categoria": "Tarjetas",
+      "archivo": "tarjetas/video-marco.html",
+      "titulo": "Marco de video",
+      "descripcion": "Enmarca material audiovisual y muestra su crédito.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "etq",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "REPRODUCIENDO"
+        },
+        {
+          "clave": "credito",
+          "etiqueta": "Crédito",
+          "ejemplo": "",
+          "perfil": true
+        }
+      ]
+    },
+    {
+      "categoria": "Tarjetas",
+      "archivo": "tarjetas/frase.html",
+      "titulo": "Frase en grande",
+      "descripcion": "Lo que el invitado acaba de decir, al centro y en letra grande.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "texto",
+          "etiqueta": "Frase",
+          "ejemplo": "La educación es la primera prioridad de la región"
+        },
+        {
+          "clave": "autor",
+          "etiqueta": "Autor",
+          "ejemplo": "",
+          "perfil": true
+        }
+      ]
+    },
+    {
+      "categoria": "Tarjetas",
+      "archivo": "tarjetas/comentario.html",
+      "titulo": "Comentario destacado",
+      "descripcion": "El comentario de la audiencia que se lee al aire, con el nombre de quien lo escribió.",
+      "pantalla": false,
+      "campos": [
+        {
+          "clave": "etq",
+          "etiqueta": "Etiqueta",
+          "ejemplo": "DESDE LOS COMENTARIOS"
+        },
+        {
+          "clave": "nombre",
+          "etiqueta": "Nombre",
+          "ejemplo": "Nombre de quien comenta"
+        },
+        {
+          "clave": "texto",
+          "etiqueta": "Comentario",
+          "ejemplo": "Escribe aquí el comentario"
+        }
+      ]
+    }
+  ]
+}
