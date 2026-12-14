@@ -13,6 +13,7 @@
   la transmisión entienda al instante de qué se habla. Pensada para la cabina en vivo (?cabina=frase).
   Parámetros de URL:
     ?texto=La frase&autor={{titular}}
+  Lo que vaya entre *asteriscos* sale resaltado: «El pueblo *no se rinde*».
 -->
 <body>
   <div class="escena escena--overlay">
@@ -23,5 +24,18 @@
     </div></div>
   </div>
   <script src="../_base/obs.js"></script>
+  <script>
+    // Cada vez que la cabina cambia la frase: resalta lo marcado con *asteriscos* y achica la letra si es larga.
+    (function () {
+      var texto = document.querySelector(".frase__texto"), caja = document.querySelector(".frase");
+      function arreglar() {
+        var t = texto.textContent;
+        caja.classList.toggle("frase--larga", t.replace(/\*/g, "").length > 120);
+        if (t.indexOf("*") >= 0) resaltar(texto, t);
+      }
+      new MutationObserver(arreglar).observe(texto, { childList: true, characterData: true, subtree: true });
+      arreglar();
+    })();
+  </script>
 </body>
 </html>

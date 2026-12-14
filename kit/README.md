@@ -95,7 +95,7 @@ los rótulos y tarjetas como fuentes ocultas que se muestran con el «ojito»), 
 | carpeta o archivo | qué es |
 |---|---|
 | `catalogo.json` | las piezas del panel (en Qillqa, Kit de transmisiones): archivo, categoría, campos y textos de ejemplo |
-| `_base/obs.css` · `_base/obs.js` | estilos del kit (heredan de `tokens.css`) · parámetros por URL, reloj, ticker, cuenta regresiva |
+| `_base/obs.css` · `_base/obs.js` | estilos del kit (heredan de `tokens.css`; su cabecera describe el lenguaje visual: material, corte, línea de marca y luz) · parámetros por URL, reloj, ticker, cuenta regresiva |
 | `pantallas/` · `overlays/` · `rotulos/` · `tarjetas/` | las piezas del inventario |
 
 ## Límites

@@ -6,6 +6,20 @@ estado: activo
 
 ## [Unreleased]
 
+- **El panel del kit toma las superficies del mosaico** (2026-12-13, el lenguaje del Inicio de Qillqa): Transmisiones
+  lleva su franja con el título y las acciones, y la Cabina en vivo sigue el mismo trazo; los overlays no cambian.
+
+- **Los overlays, a nivel de señal** (2026-12-10, Edison: «que mejores visualmente todos los overlays, tiene que tener
+  un alto nivel»): la hoja común (`kit/_base/obs.css`) cambia de lenguaje sin cambiar una sola clase ni el HTML de las
+  piezas. Cuatro gestos, los mismos en todo el kit: **material** (los paneles oscuros llevan luz arriba, filo claro y
+  sombra larga, no un bloque liso), **corte** (rótulos y etiquetas terminan en diagonal), **línea de marca** (una raya
+  puka que acaba en q'illu remata franjas, tarjetas y pantallas) y **luz** (las pantallas completas tienen foco,
+  penumbra y el punto de marca como resplandor; con retrato, se le pone detrás como contraluz ámbar). Los rótulos
+  entran por barrido y el texto sube detrás; «EN VIVO» emite una onda; el marco de video son cuatro esquinas; el reloj
+  y las redes van en fichas. El vertical (`pantallas/vertical.html`) habla el mismo lenguaje. Una etiqueta que la
+  cabina deja en blanco ya no dibuja un bloque vacío. Solo `transform`, `opacity` y `clip-path` en movimiento (OBS
+  pinta sin aceleración). Verificado con capturas de las 16 escenas y del lienzo vertical en OBS.
+
 - **Textos de las escenas y qué está al aire** (2026-12-05, Edison: «que también se puedan cambiar los textos y
   títulos desde la cabina y los logos»; «saber cuáles se están usando en la transmisión»): sección «Textos de las
   escenas» con los campos de cada pantalla de OBS, leídos de su colección activa; `/api/obs/al-aire` reúne imágenes

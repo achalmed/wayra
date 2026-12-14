@@ -16,13 +16,17 @@
     ?tema=EDUCACIÓN
     &bajada=Prioridad de la entidad
     &kicker=TEMA
+    &variante=llamada  (la llamada de un oyente: auricular, barra amarilla, sin busto)
+  Con la marca al aire (la cabina elige retrato y consigna), lleva el busto del titular.
   Ejemplo: tema.html?tema=FISCALIZACIÓN&bajada=Datos, no promesas
 -->
 <body>
   <div class="escena escena--overlay">
     <div class="lt lt--tema anim-lt">
+      <img class="lt__busto" data-ranura="retrato" alt="">
       <span class="lt__kicker anim-aparece d1">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 5 2 9l10 4 10-4v6"/><path d="M6 10.6V16c0 1 2.7 3 6 3s6-2 6-3v-5.4"/></svg>
+        <svg class="ico-tema" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 5 2 9l10 4 10-4v6"/><path d="M6 10.6V16c0 1 2.7 3 6 3s6-2 6-3v-5.4"/></svg>
+        <svg class="ico-llamada" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
         <span data-param="kicker" data-default="TEMA">TEMA</span>
       </span>
       <div class="lt__cuerpo anim-lt d1">
@@ -32,5 +36,9 @@
     </div>
   </div>
   <script src="../_base/obs.js"></script>
+  <script>
+    // La llamada de un oyente: por la URL o, sin tocar OBS, por ser la fuente de participación de la cabina.
+    if (qp("variante") === "llamada" || qp("cabina") === "participacion") document.querySelector(".lt").classList.add("lt--llamada");
+  </script>
 </body>
 </html>

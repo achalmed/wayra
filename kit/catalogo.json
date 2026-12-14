@@ -405,12 +405,6 @@
           "etiqueta": "Retrato (imagen de marca)",
           "ejemplo": "",
           "ayuda": "Ruta dentro de la carpeta de marca, p. ej. retrato/foto.png. Vacío, sin retrato."
-        },
-        {
-          "clave": "consigna",
-          "etiqueta": "Consigna (imagen de marca)",
-          "ejemplo": "",
-          "ayuda": "Ruta dentro de la carpeta de marca, p. ej. logo/consigna.png; sale en una placa clara al pie. Vacío, sin consigna."
         }
       ]
     },

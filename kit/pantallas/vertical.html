@@ -11,39 +11,72 @@
   /* VERTICAL (1080 × 1920) para TikTok y otros en vivo de celular: dos franjas de marca y, entre ellas, una ventana
      16:9 transparente (de y=656 a y=1264) donde OBS pone el programa tal cual sale en horizontal. */
   /* Clases propias (vfrase…): la hoja común ya tiene .frase, la de 1560 px de la tarjeta horizontal. */
+  /* Mismo lenguaje que el resto del kit (obs.css): luz arriba, resplandor ámbar, línea de marca y placas con sombra. */
   html, body { width: 1080px; height: 1920px; }
-  .vertical { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--neutral-100); }
-  .franja { position: absolute; left: 0; right: 0; background: var(--bg-tinta); display: flex; flex-direction: column;
-            padding: 0 72px; }
-  .franja--arriba { top: 0; height: 656px; justify-content: flex-end; padding-bottom: 56px; gap: 22px; }
-  .franja--abajo { top: 1264px; height: 656px; justify-content: flex-start; padding-top: 56px; gap: 20px; }
-  .franja::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06;
-                    background-image: radial-gradient(currentColor 2.5px, transparent 2.6px); background-size: 48px 48px; }
-  .vivo { align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px;
-          border-radius: var(--radius-full); background: var(--brand-primary); font-family: var(--font-display);
-          font-weight: 800; font-size: 34px; letter-spacing: .14em; }
-  .vivo i { width: 16px; height: 16px; border-radius: 50%; background: var(--neutral-100); animation: latido 1.4s infinite; }
-  @keyframes latido { 50% { opacity: .25; } }
-  .titulo { font-family: var(--font-display); font-weight: 900; font-size: 104px; line-height: 1; margin: 0; }
-  .sub { font-family: var(--font-display); font-weight: 600; font-size: 40px; margin: 0; color: var(--neutral-400); }
-  .linea { position: absolute; left: 0; right: 0; height: 8px; background: var(--brand-secondary); }
-  .linea--arriba { top: 648px; } .linea--abajo { top: 1264px; }
-  .pie { font-family: var(--font-display); font-weight: 800; font-size: 52px; line-height: 1.12; margin: 0; }
-  .pie small { display: block; margin-top: 18px; font-weight: 600; font-size: 34px; color: var(--neutral-400); }
+  .vertical { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--neutral-100);
+              --v-brillo: color-mix(in srgb, var(--qillu-400) 58%, var(--puka-500)); }
+  .franja { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; padding: 0 72px;
+            overflow: hidden; }
+  .franja--arriba { top: 0; height: 656px; justify-content: flex-end; padding-bottom: 60px; gap: 24px;
+    background: radial-gradient(900px 560px at 8% 0%, rgba(255,255,255,.10), transparent 64%),
+                radial-gradient(620px 620px at 104% 2%, color-mix(in srgb, var(--v-brillo) 36%, transparent), transparent 68%),
+                var(--bg-tinta); }
+  .franja--abajo { top: 1264px; height: 656px; justify-content: flex-start; padding-top: 60px; gap: 20px;
+    background: radial-gradient(760px 620px at -6% 108%, color-mix(in srgb, var(--v-brillo) 26%, transparent), transparent 66%),
+                linear-gradient(180deg, transparent 40%, rgba(0,0,0,.40) 100%), var(--bg-tinta); }
+  .franja::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+                    background-image: radial-gradient(currentColor 2.2px, transparent 2.4px); background-size: 48px 48px;
+                    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 30% 50%, #000 20%, transparent 80%);
+                            mask-image: radial-gradient(ellipse 90% 90% at 30% 50%, #000 20%, transparent 80%); }
+  .franja > * { position: relative; z-index: 1; }
+  /* Un aro fino del punto de marca asoma por la esquina de arriba. */
+  .franja--arriba::after { content: ""; position: absolute; right: -250px; top: -270px; width: 560px; height: 560px;
+                           border-radius: 50%; box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-secondary) 30%, transparent),
+                           0 0 0 70px color-mix(in srgb, var(--brand-secondary) 4%, transparent),
+                           0 0 0 72px color-mix(in srgb, var(--brand-secondary) 14%, transparent); pointer-events: none; }
+  .vivo { align-self: flex-start; display: inline-flex; align-items: center; gap: 16px; padding: 15px 32px 15px 26px;
+          border-radius: var(--radius-full); background: var(--obs-puka); font-family: var(--font-display);
+          font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: .20em;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -2px 0 rgba(0,0,0,.16),
+                      0 12px 30px color-mix(in srgb, var(--puka-700) 55%, transparent), 0 2px 5px rgba(0,0,0,.30); }
+  .vivo i { position: relative; width: 16px; height: 16px; border-radius: 50%; background: var(--neutral-100);
+            animation: pulso 1.6s ease-in-out infinite; }
+  .vivo i::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--neutral-100);
+                   animation: onda-vivo 1.6s ease-out infinite; }
+  .titulo { font-family: var(--font-display); font-weight: 900; font-size: 106px; line-height: .98; margin: 0;
+            letter-spacing: -.012em; text-wrap: balance; text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .sub { display: flex; align-items: center; gap: 20px; font-family: var(--font-display); font-weight: 600;
+         font-size: 38px; margin: 0; color: var(--neutral-300); }
+  .sub::before { content: ""; width: 56px; height: 4px; flex: none; background: var(--brand-secondary); }
+  /* Las dos líneas de marca que enmarcan la ventana del programa. */
+  .linea { position: absolute; left: 0; right: 0; height: 8px; background: var(--obs-linea); z-index: 2;
+           box-shadow: 0 0 24px rgba(0,0,0,.45); }
+  .linea--arriba { top: 648px; } .linea--abajo { top: 1264px; transform: scaleX(-1); }
+  .pie { font-family: var(--font-display); font-weight: 800; font-size: 54px; line-height: 1.1; margin: 0;
+         text-wrap: balance; }
+  .pie small { display: block; width: fit-content; margin-top: 24px; padding: 12px 28px; border-radius: var(--radius-full);
+               font-weight: 700; font-size: 32px; letter-spacing: .02em; color: var(--neutral-100);
+               background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+  .pie small:empty { display: none; }
   .retrato-v { position: absolute; right: 30px; bottom: 0; height: 600px; max-width: 470px; object-fit: contain;
-               object-position: bottom right; }
+               object-position: bottom right;
+               filter: drop-shadow(0 24px 40px rgba(0,0,0,.50)) drop-shadow(0 2px 3px rgba(0,0,0,.30)); }
   .vertical:has(.retrato-v[src]) .pie { padding-right: 440px; }
-  /* La consigna de la marca, en una placa clara al pie (su letra es oscura). */
-  .consigna-v { margin-top: auto; margin-bottom: 64px; align-self: flex-start; width: 620px; height: auto;
-                padding: 18px 30px; border-radius: 22px; background: var(--neutral-100); box-sizing: content-box; }
-  .con-frase .retrato-v, .con-frase .consigna-v { display: none !important; }
+  /* El pie no lleva consigna: debajo del texto queda libre, que ahí pone TikTok los comentarios. */
+  .con-frase .retrato-v { display: none !important; }
   .vfrase { display: none; }
-  .con-frase .vfrase { display: block; }
+  .con-frase .vfrase { display: block; position: relative; padding: 8px 0 8px 44px;
+                       animation: sube-in .6s var(--obs-ease) both; }
+  .con-frase .vfrase::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px;
+                               background: var(--obs-qillu); }
   .con-frase .pie { display: none; }
-  .vfrase__texto { font-family: var(--font-display); font-weight: 900; font-size: 64px; line-height: 1.08; margin: 0;
-                  border-left: 12px solid var(--brand-secondary); padding-left: 30px; }
-  .vfrase__autor { margin: 22px 0 0 42px; font-family: var(--font-body); font-weight: 700; font-size: 30px;
-                  letter-spacing: .06em; text-transform: uppercase; color: var(--puka-100); }
+  .vfrase__texto { font-family: var(--font-display); font-weight: 900; font-size: 66px; line-height: 1.07; margin: 0;
+                  text-wrap: balance; text-shadow: 0 2px 0 rgba(0,0,0,.22); }
+  .vfrase__texto em { font-style: normal; color: var(--brand-secondary); }
+  .vfrase__autor { display: flex; align-items: center; gap: 16px; margin: 26px 0 0; font-family: var(--font-display);
+                  font-weight: 700; font-size: 28px; letter-spacing: .14em; text-transform: uppercase;
+                  color: var(--puka-100); }
+  .vfrase__autor:not(:empty)::before { content: ""; width: 44px; height: 4px; background: var(--brand-secondary); }
 </style>
 </head>
 <!--
@@ -53,8 +86,6 @@
   Parámetros de URL:
     ?titulo=Nombre del programa&sub=Con quién&pie=Escribe tu pregunta en los comentarios&pie2=Teléfonos o redes
     &retrato=retrato/archivo.png (imagen de la carpeta de marca de Wayra; se oculta cuando sale la frase)
-    &consigna=logo/archivo.png (la consigna de la marca, en una placa clara al pie; también se oculta con la frase)
-  Si las escenas del programa ya muestran al titular, mejor la consigna que el retrato: no sale dos veces.
 -->
 <body>
   <div class="vertical" id="vertical">
@@ -69,7 +100,6 @@
       <p class="pie"><span data-param="pie" data-default="Escribe tu pregunta en los comentarios">Escribe tu pregunta en los comentarios</span>
         <small data-param="pie2" data-default="" data-ocultar-si-vacio></small></p>
       <img class="retrato-v" data-param="retrato" data-marca data-default="" alt="">
-      <img class="consigna-v" data-param="consigna" data-marca data-ranura="consigna" data-default="" alt="">
       <div class="vfrase">
         <p class="vfrase__texto" id="frase-texto"></p>
         <p class="vfrase__autor" id="frase-autor"></p>
@@ -89,7 +119,7 @@
             if (e.revision === revision) return;
             revision = e.revision;
             var hay = e.visible && e.campos && e.campos.texto;
-            document.getElementById("frase-texto").textContent = hay ? e.campos.texto : "";
+            resaltar(document.getElementById("frase-texto"), hay ? e.campos.texto : "");
             document.getElementById("frase-autor").textContent = hay ? (e.campos.autor || "") : "";
             caja.classList.toggle("con-frase", !!hay);
           }).catch(function () { /* un corte conserva lo que había */ })

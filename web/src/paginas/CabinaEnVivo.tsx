@@ -96,7 +96,7 @@ async function copiarTexto(texto: string) {
 
 function Seccion({ titulo, children, accion }: { titulo: string; children: React.ReactNode; accion?: React.ReactNode }) {
   return (
-    <Paper variant="outlined" sx={{ p: 2, display: 'grid', gap: 1.5 }}>
+    <Paper variant="outlined" sx={{ p: 2, display: 'grid', gap: 1.5, borderRadius: { xs: '16px', sm: '20px' } }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
         <Typography component="h3" variant="subtitle1" fontWeight={700}>{titulo}</Typography>
         {accion}
@@ -342,7 +342,7 @@ export function RanurasVideo({ estado }: { estado: EstadoObs | null }) {
       {error && <Alert severity="error" onClose={() => setError('')}>{error}</Alert>}
       <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}>
         {ranuras.map((r) => (
-          <Paper key={r.ranura} variant="outlined" sx={{ p: 1.5, display: 'grid', gap: 1 }}>
+          <Paper key={r.ranura} variant="outlined" sx={{ p: 1.5, display: 'grid', gap: 1, borderRadius: '16px' }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Typography fontWeight={700}>Video {r.ranura}</Typography>
               <Chip size="small" label={{ vacia: 'Vacía', descargando: 'Descargando', lista: 'Lista', error: 'Error' }[r.estado]}
@@ -480,7 +480,7 @@ export function ImagenesDeMarca() {
             const actual = mesa.estado.ranuras[r.id] ?? PROPIA
             return (
               <Paper key={r.id} variant="outlined"
-                sx={{ p: 1.5, display: 'grid', gap: 1, alignContent: 'start', borderColor: abierta === r.id ? 'primary.main' : undefined }}>
+                sx={{ p: 1.5, display: 'grid', gap: 1, alignContent: 'start', borderRadius: '16px', borderColor: abierta === r.id ? 'primary.main' : undefined }}>
                 <Typography fontWeight={700}>{r.titulo}</Typography>
                 <Typography variant="caption" color="text.secondary">{r.ayuda}</Typography>
                 {actual && actual !== NINGUNA
@@ -501,7 +501,7 @@ export function ImagenesDeMarca() {
         </Box>
       )}
       {mesa && ranuraAbierta && (
-        <Paper variant="outlined" sx={{ p: 1.5, display: 'grid', gap: 1 }}>
+        <Paper variant="outlined" sx={{ p: 1.5, display: 'grid', gap: 1, borderRadius: '16px' }}>
           <Typography fontWeight={700}>Elige la imagen para «{ranuraAbierta.titulo}»</Typography>
           <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap>
             {carpetas.map((c) => (
@@ -589,7 +589,7 @@ function TarjetaDeTextos({ pagina, programa, onCambio }: { pagina: PaginaEscena;
   }
 
   return (
-    <Paper variant="outlined" sx={{ p: 1.5, display: 'grid', gap: 1.25, alignContent: 'start' }}>
+    <Paper variant="outlined" sx={{ p: 1.5, display: 'grid', gap: 1.25, alignContent: 'start', borderRadius: '16px' }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
         <Typography fontWeight={700}>{titulo}</Typography>
         {cambiada && <Chip size="small" color="primary" variant="outlined" label="Cambiada" />}

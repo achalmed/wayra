@@ -32,7 +32,7 @@ class Ranura(NamedTuple):
 RANURAS: dict[str, Ranura] = {
     "retrato": Ranura("Retrato (busto)", "retrato", "En breve y la pantalla de radio (sin video)."),
     "cuerpo": Ranura("Retrato de cuerpo entero", "retrato", "La apertura del programa."),
-    "consigna": Ranura("Consigna", "logo", "La tanda, la despedida y el pie del vertical de TikTok."),
+    "consigna": Ranura("Consigna", "logo", "La tanda, la despedida y los rótulos de tema."),
     "logo": Ranura("Logotipo", "logo", "La despedida."),
     "programa": Ranura("Logotipo del programa", "logo", "La marca de la esquina, en lugar de la letra del logotipo."),
 }

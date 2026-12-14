@@ -23,7 +23,7 @@ import {
 import ContentCopyOutlinedIcon from '@mui/icons-material/ContentCopyOutlined'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import RestoreIcon from '@mui/icons-material/Restore'
-import { BarraModulo, BotonAyuda, Marco, api, servicio, usarPaleta } from '@qillqa/tiqsi'
+import { BotonAyuda, FranjaTitulo, Marco, api, servicio, usarPaleta } from '@qillqa/tiqsi'
 import { SiempreOscuro } from '@qillqa/tiqsi/estilo'
 import { pareceApa } from '@qillqa/tiqsi/apa'
 import { ImagenesDeMarca, MandoObs, RanurasVideo, RevisionPrevia, TextosDeEscenas, UsoEnObs, usarEstadoObs } from './CabinaEnVivo'
@@ -207,7 +207,7 @@ function Tarjeta({ pieza }: { pieza: Pieza }) {
   }
 
   return (
-    <Paper variant="outlined" sx={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: 2.5 }}>
+    <Paper variant="outlined" sx={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: '16px' }}>
       <Vista pieza={pieza} url={urlVista} />
       <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1.5, flex: 1 }}>
         <Box>
@@ -331,7 +331,7 @@ function ControlRotulo({ fuente, pieza, programa, onCambio }: {
   }
 
   return (
-    <Paper variant="outlined" sx={{ overflow: 'hidden' }}>
+    <Paper variant="outlined" sx={{ overflow: 'hidden', borderRadius: '16px' }}>
       <Box sx={{ px: 2, py: 1.5, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
         <Typography component="h3" variant="subtitle1" fontWeight={700}>{fuente.titulo}</Typography>
         <Chip size="small" color={estado.visible ? 'success' : 'default'} label={estado.visible ? 'Publicado' : 'Oculto'} />
@@ -396,11 +396,11 @@ function Cabina({ catalogo }: { catalogo: Catalogo }) {
 
   return (
     <Box sx={{ flex: 1, overflow: 'auto', px: { xs: 2, sm: 3 }, py: 2 }}>
-      <BarraModulo mb={0}>
-        <Typography color="text.secondary">
-          Todo en vivo, sin tocar OBS: el mando cambia escenas y audios, las piezas se publican y se ocultan al instante.
-        </Typography>
-      </BarraModulo>
+      <FranjaTitulo titulo="Cabina en vivo" nota="Todo en vivo, sin tocar OBS: el mando cambia escenas y audios, las piezas se publican y se ocultan al instante"
+        contexto={fuentes ? [
+          { n: fuentes.filter((f) => f.estado.visible).length, texto: 'piezas al aire', uno: 'pieza al aire' },
+          { n: fuentes.length, texto: 'piezas en la cabina', uno: 'pieza en la cabina' },
+        ] : undefined} />
       {error && <Alert severity="error">{error}</Alert>}
       {!error && !fuentes && <CircularProgress size={28} />}
       <Box sx={{ display: 'grid', gap: 2, mt: 2 }}>
@@ -474,17 +474,15 @@ export default function Transmisiones() {
         {catalogo && cabinaActiva && <Cabina catalogo={catalogo} />}
         {catalogo && categoria && !cabinaActiva && (
           <>
-            <Box sx={{ px: { xs: 1.5, sm: 2 }, py: 1.25, borderBottom: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }}>
-              <BarraModulo mb={0}>
-                <Typography variant="body2" color="text.secondary" sx={{ flex: '1 1 240px', minWidth: 0 }}>
-                  {categoria.descripcion}
-                </Typography>
+            <Box sx={{ px: { xs: 1.5, sm: 3 }, pt: { xs: 1.5, sm: 2 }, flexShrink: 0 }}>
+              <FranjaTitulo key={categoria.nombre} titulo={categoria.nombre} nota={String(categoria.descripcion ?? '').replace(/\.$/, '') || undefined}
+                contexto={[{ n: piezas.length, texto: 'piezas', uno: 'pieza', siempre: true }]}>
                 <BotonAyuda titulo="Cómo usarlo en OBS" etiqueta="Cómo usarlo">
                   Escriba los textos de la pieza y pulse «Copiar». En OBS: Fuentes, «+», Navegador; pegue el enlace en URL, con
                   ancho 1920 y alto 1080, encima de la cámara. Para cambiar un rótulo en vivo, edite la URL y pulse «Actualizar»
                   en OBS. Lo que escriba aquí se recuerda en este equipo.
                 </BotonAyuda>
-              </BarraModulo>
+              </FranjaTitulo>
             </Box>
             <Box sx={{ flex: 1, overflow: 'auto', minHeight: 0 }}>
               <Box sx={{

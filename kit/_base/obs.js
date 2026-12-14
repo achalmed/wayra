@@ -25,6 +25,17 @@
   }
   window.qp = qp;
 
+  /* Pone un texto en un elemento y resalta (<em>) lo que venga entre *asteriscos*: «el pueblo *no se rinde*». */
+  function resaltar(el, texto) {
+    el.textContent = "";
+    String(texto || "").split(/\*([^*]+)\*/).forEach(function (parte, i) {
+      if (!parte) return;
+      if (i % 2) { var em = document.createElement("em"); em.textContent = parte; el.appendChild(em); }
+      else el.appendChild(document.createTextNode(parte));
+    });
+  }
+  window.resaltar = resaltar;
+
   /* ---- Textos del perfil ----
      Los mismos marcadores y neutros que las plantillas de Unancha
      (plantillas/base/perfil.js) y el estudio de Prensa (TEXTOS_NEUTROS). */
@@ -258,7 +269,7 @@
 
   /* Vuelve a correr las animaciones de entrada (anim-*): un cambio publicado desde la cabina se nota al aire. */
   function reanimar() {
-    document.querySelectorAll('[class*="anim-"]').forEach(function (el) {
+    document.querySelectorAll('[class*="anim-"], [class*="anim-"] *').forEach(function (el) {
       el.style.animation = "none";
       void el.offsetWidth;
       el.style.animation = "";

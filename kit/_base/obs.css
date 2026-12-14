@@ -7,13 +7,35 @@
    Cada archivo del kit es una "Browser Source" de OBS a 1920×1080.
    · Overlays / rótulos / tarjetas → fondo TRANSPARENTE (van sobre el video).
    · Pantallas (standby)          → fondo OPACO de marca (ocupan todo).
+   -----------------------------------------------------------------
+   LENGUAJE VISUAL (2026-12-10, «nivel de señal»). Cuatro gestos, los mismos en todas las piezas:
+   1. MATERIAL: los paneles oscuros no son un bloque liso: tinta con luz arriba, filo claro de 1 px y sombra larga.
+   2. CORTE: rótulos y etiquetas terminan en diagonal (el corte de la gráfica de televisión).
+   3. LÍNEA DE MARCA: una raya bicolor (puka y, al final, q'illu) remata franjas, tarjetas y pantallas.
+   4. LUZ: las pantallas completas tienen luz arriba a la izquierda, penumbra abajo y el punto de marca como resplandor.
+   El movimiento solo usa transform, opacity y clip-path (OBS pinta sin aceleración): entra por barrido y se queda quieto.
    ============================================================ */
 @import url("../../../tokens/tokens.css");
 
-/* El texto tenue sobre los fondos claros del kit: neutral-700 (5,1:1 sobre papel, 5,7 sobre blanco). El
-   --text-secondary de la marca (neutral-600) da 3,4 y 3,9, bajo el 4,5 de WCAG; en video, además, la compresión
-   lo come (2026-11-14, diseño medido). */
-:root{--obs-tenue:var(--neutral-700);}
+:root{
+  /* El texto tenue sobre los fondos claros del kit: neutral-700 (5,1:1 sobre papel, 5,7 sobre blanco). El
+     --text-secondary de la marca (neutral-600) da 3,4 y 3,9, bajo el 4,5 de WCAG; en video, además, la compresión
+     lo come (2026-11-14, diseño medido). */
+  --obs-tenue:var(--neutral-700);
+  /* Material de los paneles oscuros sobre video. */
+  --obs-panel:linear-gradient(180deg,rgba(58,50,45,.97) 0%,rgba(36,31,28,.97) 48%,rgba(23,19,17,.98) 100%);
+  --obs-filo:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05);
+  --obs-sombra:0 2px 6px rgba(0,0,0,.30),0 22px 48px rgba(0,0,0,.42);
+  --obs-sombra-clara:0 2px 6px rgba(0,0,0,.22),0 26px 56px rgba(0,0,0,.38);
+  /* Los dos colores de marca, con volumen (más claro arriba). */
+  --obs-puka:linear-gradient(180deg,var(--puka-500) 0%,var(--puka-600) 52%,var(--puka-700) 100%);
+  --obs-qillu:linear-gradient(180deg,var(--qillu-300) 0%,var(--qillu-400) 58%,var(--qillu-500) 100%);
+  --obs-vino:linear-gradient(160deg,var(--puka-700) 0%,var(--puka-800) 46%,var(--puka-900) 100%);
+  /* La línea de marca: puka y, al final, q'illu. */
+  --obs-linea:linear-gradient(90deg,var(--puka-600) 0,var(--puka-600) 74%,var(--qillu-400) 74%,var(--qillu-400) 100%);
+  --obs-corte:28px;                         /* el corte en diagonal */
+  --obs-ease:cubic-bezier(.16,1,.3,1);      /* entra rápido y frena suave */
+}
 
 /* ================= RESET / LIENZO ================= */
 *,*::before,*::after{box-sizing:border-box;}
@@ -28,26 +50,51 @@ html,body{margin:0;padding:0;background:transparent;
 .escena--overlay{background:transparent;}          /* va sobre el video */
 .escena--full{background:var(--bg-papel);}         /* pantalla completa opaca */
 
-/* Modos de color heredados del MASTER (F6 §4.b) para pantallas full */
-.m-papel   {--esc-bg:var(--bg-papel);      --esc-text:var(--text-primary); --esc-muted:var(--obs-tenue); --esc-accent:var(--brand-primary);}
-.m-blanco  {--esc-bg:var(--bg-blanco);     --esc-text:var(--text-primary); --esc-muted:var(--obs-tenue); --esc-accent:var(--brand-primary);}
-.m-rojo    {--esc-bg:var(--brand-primary); --esc-text:var(--neutral-100);  --esc-muted:var(--puka-100);       --esc-accent:var(--brand-secondary);}
-.m-vino    {--esc-bg:var(--bg-vino);       --esc-text:var(--neutral-100);  --esc-muted:var(--puka-200);       --esc-accent:var(--brand-secondary);}
-.m-amarillo{--esc-bg:var(--brand-secondary);--esc-text:var(--neutral-900); --esc-muted:var(--qillu-800);      --esc-accent:var(--puka-800);}
-.m-tinta   {--esc-bg:var(--bg-tinta);      --esc-text:var(--neutral-100);  --esc-muted:var(--neutral-500);    --esc-accent:var(--brand-secondary);}
+/* Modos de color heredados del MASTER (F6 §4.b) para pantallas full. Cada modo dice también cuánta luz recibe
+   (--esc-luz), cuánta penumbra tiene abajo (--esc-penumbra), cómo es su franja de firma (--esc-banda) y de qué color
+   y cómo se mezcla el resplandor del punto de marca (--esc-brillo, --esc-mezcla: se suma en lo oscuro, se multiplica
+   en lo claro; sobre tinta es ámbar, q'illu con puka, porque el q'illu solo se ve oliva). */
+.m-papel   {--esc-bg:var(--bg-papel);      --esc-text:var(--text-primary); --esc-muted:var(--obs-tenue); --esc-accent:var(--brand-primary);
+            --esc-luz:rgba(255,255,255,.70); --esc-penumbra:rgba(36,31,28,.07); --esc-banda:rgba(36,31,28,.045); --esc-mezcla:multiply; --esc-brillo:var(--brand-primary);}
+.m-blanco  {--esc-bg:var(--bg-blanco);     --esc-text:var(--text-primary); --esc-muted:var(--obs-tenue); --esc-accent:var(--brand-primary);
+            --esc-luz:rgba(255,255,255,0);   --esc-penumbra:rgba(36,31,28,.06); --esc-banda:rgba(36,31,28,.04); --esc-mezcla:multiply; --esc-brillo:var(--brand-primary);}
+.m-rojo    {--esc-bg:var(--brand-primary); --esc-text:var(--neutral-100);  --esc-muted:var(--puka-100);       --esc-accent:var(--brand-secondary);
+            --esc-luz:rgba(255,255,255,.13); --esc-penumbra:rgba(0,0,0,.30);    --esc-banda:rgba(0,0,0,.20); --esc-mezcla:screen; --esc-brillo:var(--brand-secondary);}
+.m-vino    {--esc-bg:var(--bg-vino);       --esc-text:var(--neutral-100);  --esc-muted:var(--puka-200);       --esc-accent:var(--brand-secondary);
+            --esc-luz:rgba(255,255,255,.10); --esc-penumbra:rgba(0,0,0,.38);    --esc-banda:rgba(0,0,0,.24); --esc-mezcla:screen; --esc-brillo:var(--brand-secondary);}
+.m-amarillo{--esc-bg:var(--brand-secondary);--esc-text:var(--neutral-900); --esc-muted:var(--qillu-800);      --esc-accent:var(--puka-800);
+            --esc-luz:rgba(255,255,255,.34); --esc-penumbra:rgba(62,45,8,.16);  --esc-banda:rgba(62,45,8,.10); --esc-mezcla:multiply; --esc-brillo:var(--puka-800);}
+.m-tinta   {--esc-bg:var(--bg-tinta);      --esc-text:var(--neutral-100);  --esc-muted:var(--neutral-400);    --esc-accent:var(--brand-secondary);
+            --esc-luz:rgba(255,255,255,.085);--esc-penumbra:rgba(0,0,0,.42);    --esc-banda:rgba(0,0,0,.26); --esc-mezcla:screen; --esc-brillo:color-mix(in srgb,var(--qillu-400) 58%,var(--puka-500));}
+/* LUZ: un foco arriba a la izquierda, el color de acento asomando abajo a la derecha y penumbra al pie. */
 .escena--full.m-papel,.escena--full.m-blanco,.escena--full.m-rojo,
 .escena--full.m-vino,.escena--full.m-amarillo,.escena--full.m-tinta{
-  background:var(--esc-bg);color:var(--esc-text);}
+  color:var(--esc-text);
+  background:
+    radial-gradient(1200px 760px at 14% 10%,var(--esc-luz),transparent 64%),
+    radial-gradient(1300px 900px at 98% 106%,color-mix(in srgb,var(--esc-accent) 14%,transparent),transparent 62%),
+    linear-gradient(180deg,transparent 52%,var(--esc-penumbra) 100%),
+    var(--esc-bg);}
 
 /* ================= FONDOS DE MARCA (pantallas full) ================= */
-/* Campo de puntos sutil (textura permitida por F12 — NO cenefas/grecas). */
+/* Campo de puntos sutil (textura permitida por F12 — NO cenefas/grecas). Se apaga hacia los bordes. */
 .fondo-puntos::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(currentColor 2.5px,transparent 2.6px);
-  background-size:48px 48px;opacity:.06;color:var(--esc-text);}
-/* "El punto" gigante sangrando por una esquina (gesto de marca, 1 por pieza). */
+  background-image:radial-gradient(currentColor 2.2px,transparent 2.4px);
+  background-size:48px 48px;opacity:.075;color:var(--esc-text);
+  -webkit-mask-image:radial-gradient(ellipse 78% 82% at 32% 42%,#000 18%,transparent 78%);
+          mask-image:radial-gradient(ellipse 78% 82% at 32% 42%,#000 18%,transparent 78%);}
+/* "El punto" gigante sangrando por una esquina (gesto de marca, 1 por pieza): un resplandor del color de acento
+   con dos aros finos, no un disco liso. */
 .punto-gigante{position:absolute;border-radius:var(--radius-full);
-  background:var(--esc-accent);width:900px;height:900px;
-  right:-260px;bottom:-320px;opacity:.14;pointer-events:none;}
+  width:900px;height:900px;right:-260px;bottom:-320px;pointer-events:none;
+  mix-blend-mode:var(--esc-mezcla,normal);
+  background:radial-gradient(circle at 34% 28%,
+    color-mix(in srgb,var(--esc-brillo,var(--esc-accent)) 34%,transparent) 0%,
+    color-mix(in srgb,var(--esc-brillo,var(--esc-accent)) 15%,transparent) 52%,
+    color-mix(in srgb,var(--esc-brillo,var(--esc-accent)) 5%,transparent) 100%);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--esc-accent) 26%,transparent),
+             0 0 0 84px color-mix(in srgb,var(--esc-accent) 3%,transparent),
+             0 0 0 86px color-mix(in srgb,var(--esc-accent) 13%,transparent);}
 .punto-gigante--tl{right:auto;bottom:auto;left:-300px;top:-340px;}
 /* Veladura para poner texto legible sobre foto/video de fondo. */
 .veladura{position:absolute;inset:0;pointer-events:none;
@@ -60,15 +107,16 @@ html,body{margin:0;padding:0;background:transparent;
   background:var(--brand-primary);vertical-align:baseline;flex:none;}
 .punto--qillu{background:var(--brand-secondary);}
 
-/* Monograma en disco (mosca/bug, avatar, sello). */
+/* Monograma en disco (mosca/bug, avatar, sello): con volumen, como una pieza esmaltada. */
 .monograma{display:inline-flex;align-items:center;justify-content:center;
   width:1em;height:1em;border-radius:var(--radius-full);
-  background:var(--brand-primary);color:var(--bg-blanco);
+  background:radial-gradient(circle at 32% 24%,var(--puka-400) 0%,var(--puka-600) 48%,var(--puka-800) 100%);
+  color:var(--bg-blanco);
   font-family:var(--font-display);font-weight:900;font-size:64px;line-height:1;
   letter-spacing:-.01em;text-transform:uppercase;user-select:none;}
 .monograma i{font-style:normal;width:.18em;height:.18em;border-radius:var(--radius-full);
   background:var(--brand-secondary);align-self:flex-end;margin:0 0 .28em .06em;}
-.monograma--tinta{background:var(--bg-tinta);}
+.monograma--tinta{background:radial-gradient(circle at 32% 24%,var(--neutral-800),var(--bg-tinta) 60%);}
 .monograma--blanco{background:var(--bg-blanco);color:var(--brand-primary);}
 .monograma--blanco i{background:var(--brand-primary);}
 
@@ -83,95 +131,153 @@ html,body{margin:0;padding:0;background:transparent;
 .on-dark .wordmark,.wordmark.on-dark,.firma-video .wordmark{color:var(--neutral-100);}
 
 /* ================= FRANJA DE FIRMA (innegociable — F8 zona 3) ================= */
-/* Sello de reconocimiento inferior. Sobre video usa fondo Tinta translúcido. */
+/* Sello de reconocimiento inferior. Sobre video: tinta translúcida con filo de luz y la línea de marca al pie. */
 .firma-video{position:absolute;left:0;right:0;bottom:0;height:88px;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 64px;background:rgba(36,31,28,.92);
-  border-bottom:6px solid var(--brand-primary);
+  padding:0 64px 6px;background:linear-gradient(180deg,rgba(44,38,34,.90) 0%,rgba(24,20,18,.97) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 -18px 40px rgba(0,0,0,.22);
   font-family:var(--font-display);color:var(--neutral-100);z-index:5;}
-.firma-video__marca{display:flex;align-items:center;gap:16px;
+.firma-video::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--obs-linea);}
+.firma-video__marca{display:flex;align-items:center;gap:22px;
   font-weight:900;font-size:26px;letter-spacing:.02em;text-transform:uppercase;}
 .firma-video__marca .punto{width:18px;height:18px;background:var(--brand-secondary);}
-.firma-video__cargo{font-weight:600;font-size:19px;letter-spacing:.10em;
-  text-transform:uppercase;color:var(--neutral-400);}
+.firma-video__cargo{font-weight:600;font-size:18px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--neutral-400);
+  padding-left:22px;border-left:1px solid rgba(255,255,255,.18);}
 .firma-video__redes{display:flex;align-items:center;gap:24px;
   font-weight:600;font-size:20px;letter-spacing:.04em;color:var(--neutral-300);}
 .firma-video__redes span{display:inline-flex;align-items:center;gap:10px;}
 
 /* ================= MOSCA / BUG (logo persistente esquina) ================= */
-.bug{position:absolute;top:52px;right:60px;display:flex;align-items:center;gap:18px;
-  padding:14px 26px 14px 16px;border-radius:var(--radius-full);
-  background:rgba(36,31,28,.86);z-index:6;}
-.bug .monograma{font-size:52px;}
-.bug__txt{font-family:var(--font-display);color:var(--neutral-100);line-height:1;}
-.bug__txt b{display:block;font-weight:900;font-size:22px;letter-spacing:.03em;text-transform:uppercase;}
-.bug__txt small{display:block;font-weight:600;font-size:14px;letter-spacing:.10em;
-  text-transform:uppercase;color:var(--neutral-400);margin-top:4px;}
-.bug--claro{background:rgba(245,241,236,.92);}
-.bug--claro .bug__txt{color:var(--text-primary);}
-.bug--claro .bug__txt small{color:var(--obs-tenue);}
+.bug{position:absolute;top:48px;right:56px;display:flex;align-items:center;gap:18px;
+  padding:11px 32px 11px 11px;border-radius:var(--radius-full);
+  background:var(--obs-panel);box-shadow:var(--obs-filo),var(--obs-sombra);z-index:6;}
+.bug .monograma{font-size:60px;box-shadow:0 0 0 3px rgba(255,255,255,.10),0 6px 14px rgba(0,0,0,.38);}
+.bug__txt{font-family:var(--font-display);color:var(--neutral-100);line-height:1;
+  padding-left:18px;border-left:1px solid rgba(255,255,255,.16);}
+.bug__txt b{display:block;font-weight:900;font-size:23px;letter-spacing:.035em;text-transform:uppercase;}
+.bug__txt small{display:block;font-weight:700;font-size:13px;letter-spacing:.30em;
+  text-transform:uppercase;color:var(--brand-secondary);margin-top:7px;}
+.bug__txt small:empty{display:none;}
+.bug--claro{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,241,236,.94));
+  box-shadow:inset 0 0 0 1px rgba(36,31,28,.06),var(--obs-sombra-clara);}
+.bug--claro .bug__txt{color:var(--text-primary);border-left-color:rgba(36,31,28,.16);}
+.bug--claro .bug__txt small{color:var(--brand-primary);}
 
 /* Mosca mínima: solo el monograma en la esquina (marco base). */
-.mosca{position:absolute;top:52px;right:60px;z-index:6;}
-.mosca .monograma{font-size:76px;box-shadow:var(--shadow-md);}
-.mosca--tl{right:auto;left:60px;}
+.mosca{position:absolute;top:48px;right:56px;z-index:6;}
+.mosca .monograma{font-size:80px;box-shadow:0 0 0 4px rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.40);}
+.mosca--tl{right:auto;left:56px;}
 
 /* ================= INDICADOR "EN VIVO" ================= */
-.envivo{position:absolute;top:56px;left:60px;display:inline-flex;align-items:center;gap:14px;
-  padding:12px 24px;border-radius:var(--radius-full);
-  background:var(--brand-primary);color:var(--neutral-100);z-index:6;
-  font-family:var(--font-display);font-weight:800;font-size:24px;
-  letter-spacing:.14em;text-transform:uppercase;box-shadow:var(--shadow-sm);}
-.envivo__dot{width:16px;height:16px;border-radius:var(--radius-full);
+.envivo{position:absolute;top:52px;left:56px;display:inline-flex;align-items:center;gap:15px;
+  padding:13px 28px 13px 22px;border-radius:var(--radius-full);
+  background:var(--obs-puka);color:var(--neutral-100);z-index:6;
+  font-family:var(--font-display);font-weight:800;font-size:23px;line-height:1;
+  letter-spacing:.20em;text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -2px 0 rgba(0,0,0,.16),
+             0 10px 26px color-mix(in srgb,var(--puka-700) 55%,transparent),0 2px 5px rgba(0,0,0,.30);}
+.envivo__dot{position:relative;width:14px;height:14px;border-radius:var(--radius-full);flex:none;
   background:var(--neutral-100);animation:pulso 1.6s ease-in-out infinite;}
-.envivo--grabando{background:var(--bg-tinta);}
-.envivo--grabando .envivo__dot{background:var(--brand-primary);}
+/* La onda que sale del punto: «está al aire». */
+.envivo__dot::after{content:"";position:absolute;inset:-7px;border-radius:var(--radius-full);
+  border:2px solid var(--neutral-100);animation:onda-vivo 1.6s ease-out infinite;}
+.envivo--grabando{background:var(--obs-panel);
+  box-shadow:var(--obs-filo),var(--obs-sombra);}
+.envivo--grabando .envivo__dot{background:var(--puka-400);}
+.envivo--grabando .envivo__dot::after{border-color:var(--puka-400);}
 
 /* ================= RELOJ / FECHA (esquina) ================= */
-.reloj{position:absolute;top:52px;left:60px;z-index:6;
-  display:inline-flex;flex-direction:column;gap:4px;
-  padding:14px 28px;border-radius:var(--radius-md);
-  background:rgba(36,31,28,.86);color:var(--neutral-100);}
-.reloj__hora{font-family:var(--font-data);font-weight:700;font-size:40px;line-height:1;
-  font-variant-numeric:tabular-nums;letter-spacing:.02em;}
-.reloj__fecha{font-family:var(--font-display);font-weight:600;font-size:16px;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--neutral-400);}
+.reloj{position:absolute;top:48px;left:56px;z-index:6;
+  display:inline-flex;flex-direction:column;gap:6px;
+  padding:16px 30px 16px 34px;border-radius:14px;overflow:hidden;
+  background:var(--obs-panel);box-shadow:var(--obs-filo),var(--obs-sombra);color:var(--neutral-100);}
+.reloj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--obs-qillu);}
+.reloj__hora{font-family:var(--font-data);font-weight:700;font-size:44px;line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+.reloj__fecha{font-family:var(--font-display);font-weight:600;font-size:15px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--neutral-400);}
 .reloj--abajo{top:auto;bottom:112px;}
 
 /* ================= LOWER THIRD / RÓTULO ================= */
-/* Contenedor anclado abajo-izquierda; deja libre la franja de firma. */
-.lt{position:absolute;left:60px;bottom:120px;max-width:1200px;z-index:4;
-  display:flex;flex-direction:column;align-items:flex-start;}
-.lt__kicker{display:inline-flex;align-items:center;gap:12px;
-  padding:8px 20px;background:var(--brand-primary);color:var(--neutral-100);
-  font-family:var(--font-display);font-weight:700;font-size:20px;
-  letter-spacing:.12em;text-transform:uppercase;}
-.lt__kicker .punto{width:12px;height:12px;background:var(--brand-secondary);}
-.lt__cuerpo{position:relative;background:rgba(36,31,28,.94);
-  padding:20px 40px 22px;border-left:8px solid var(--brand-primary);
-  display:flex;flex-direction:column;gap:6px;}
-.lt__nombre{font-family:var(--font-display);font-weight:900;font-size:58px;line-height:1;
-  color:var(--neutral-100);text-transform:uppercase;letter-spacing:.005em;margin:0;}
-.lt__rol{font-family:var(--font-display);font-weight:600;font-size:30px;line-height:1.15;
-  color:var(--neutral-300);margin:0;}
+/* Contenedor anclado abajo-izquierda; deja libre la franja de firma. La sombra va en el contenedor
+   (drop-shadow) porque el corte en diagonal recorta la de cada pieza. */
+.lt{position:absolute;left:60px;bottom:120px;max-width:1320px;z-index:4;
+  display:flex;flex-direction:column;align-items:flex-start;
+  --lt-barra:var(--obs-puka);--lt-raya:var(--brand-secondary);
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.40)) drop-shadow(0 2px 4px rgba(0,0,0,.32));}
+/* La etiqueta: pestaña con corte, encima de la placa. */
+.lt__kicker{position:relative;display:inline-flex;align-items:center;gap:12px;
+  padding:10px 42px 10px 24px;background:var(--obs-puka);color:var(--neutral-100);
+  clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26);
+  font-family:var(--font-display);font-weight:800;font-size:19px;line-height:1;
+  letter-spacing:.17em;text-transform:uppercase;}
+.lt__kicker .punto{width:11px;height:11px;background:var(--brand-secondary);}
+.lt__kicker svg{width:22px;height:22px;flex:none;}
+/* La placa: barra de color a la izquierda, material oscuro, corte a la derecha y una raya de acento al pie. */
+.lt__cuerpo{position:relative;min-width:540px;background:var(--obs-panel);
+  padding:22px 84px 26px 46px;
+  clip-path:polygon(0 0,100% 0,calc(100% - var(--obs-corte)) 100%,0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  display:flex;flex-direction:column;gap:8px;}
+.lt__cuerpo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--lt-barra);
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.22);}
+.lt__cuerpo::after{content:"";position:absolute;left:12px;right:0;bottom:0;height:4px;transform-origin:left;
+  background:linear-gradient(90deg,var(--lt-raya) 0%,var(--lt-raya) 34%,transparent 92%);}
+.lt__nombre{font-family:var(--font-display);font-weight:900;font-size:60px;line-height:1;
+  color:var(--neutral-100);text-transform:uppercase;letter-spacing:.004em;margin:0;
+  text-shadow:0 2px 0 rgba(0,0,0,.28);}
+.lt__rol{font-family:var(--font-display);font-weight:600;font-size:29px;line-height:1.15;
+  color:var(--neutral-300);margin:0;letter-spacing:.01em;}
 .lt__rol em{font-style:normal;color:var(--brand-secondary);}
 /* Segunda línea bilingüe (quechua) — opcional. */
 .lt__quechua{font-family:var(--font-body);font-style:italic;font-weight:400;
   font-size:24px;color:var(--neutral-400);margin:2px 0 0;}
 /* Variantes por tipo (cambian el acento, no la estructura). */
-.lt--diputado .lt__cuerpo{border-left-color:var(--brand-primary);}
-.lt--entrevistado .lt__cuerpo{border-left-color:var(--brand-secondary);}
-.lt--entrevistado .lt__kicker{background:var(--bg-tinta);}
-.lt--ubicacion .lt__cuerpo{border-left-color:var(--brand-secondary);}
+.lt--entrevistado,.lt--ubicacion{--lt-barra:var(--obs-qillu);--lt-raya:var(--neutral-100);}
+.lt--entrevistado .lt__kicker{background:var(--obs-qillu);color:var(--bg-tinta);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);}
 .lt--tema .lt__nombre{font-size:64px;}
-.lt--claro .lt__cuerpo{background:rgba(245,241,236,.96);}
-.lt--claro .lt__nombre{color:var(--text-primary);}
+/* El rótulo de tema con la marca al aire (ranuras de la cabina): el busto del titular, recortado y sin marco,
+   de pie delante del arranque de la placa. Sin imagen elegida, no cambia nada. */
+/* La consigna en blanco, en una pastilla abajo a la derecha: va en la pieza de identidad del programa, que está en
+   todas las escenas, para que siga al aire aunque se oculte el rótulo. */
+.lt__busto{position:absolute;left:0;bottom:0;height:290px;width:auto;z-index:2;
+  animation:sube-in .62s var(--obs-ease) .18s both;}
+.lt:not(.lt--llamada):has(.lt__busto[src]){padding-left:128px;}
+.lt:not(.lt--llamada):has(.lt__busto[src]) .lt__kicker{margin-left:116px;}
+.lt:not(.lt--llamada):has(.lt__busto[src]) .lt__cuerpo{padding-left:136px;}
+.lema-marca{position:absolute;right:56px;bottom:120px;z-index:4;display:flex;align-items:center;
+  padding:14px 30px 14px 22px;border-radius:var(--radius-full);
+  background:var(--obs-panel);box-shadow:var(--obs-filo),var(--obs-sombra);
+  animation:sube-in .62s var(--obs-ease) .5s both;}
+.lema-marca img{height:76px;width:auto;display:block;filter:brightness(0) invert(1);opacity:.96;}
+.lema-marca:not(:has(img[src])){display:none;}
+/* La llamada de un oyente (tema.html?variante=llamada, y siempre la fuente «participacion» de la cabina): el
+   auricular en la etiqueta, la barra en amarillo y sin busto ni consigna, que esa escena ya lleva al titular. */
+.lt--llamada{--lt-barra:var(--obs-qillu);--lt-raya:var(--neutral-100);}
+.lt--llamada .lt__kicker{background:var(--obs-qillu);color:var(--bg-tinta);box-shadow:inset 0 1px 0 rgba(255,255,255,.42);}
+.lt--llamada .lt__busto{display:none !important;}
+.lt .ico-llamada,.lt--llamada .ico-tema{display:none;}
+.lt--llamada .ico-llamada{display:block;}
+.lt--claro .lt__cuerpo{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(245,241,236,.96));}
+.lt--claro .lt__nombre{color:var(--text-primary);text-shadow:none;}
 .lt--claro .lt__rol{color:var(--obs-tenue);}
+.lt--claro{--lt-raya:var(--brand-primary);}
+/* La entrada: la placa se abre por barrido, el texto sube detrás y la etiqueta cae al final. Las clases anim-*
+   que traen las piezas se anulan aquí: el rótulo se anima entero, no por partes sueltas. */
+.lt.anim-lt{animation:none;}
+.lt .lt__cuerpo{animation:lt-barre .72s var(--obs-ease) .04s both;}
+.lt .lt__cuerpo::after{animation:lt-raya .9s var(--obs-ease) .42s both;}
+.lt .lt__nombre{animation:sube-in .62s var(--obs-ease) .26s both;}
+.lt .lt__rol,.lt .lt__quechua{animation:sube-in .62s var(--obs-ease) .36s both;}
+.lt .lt__kicker{animation:lt-etq .5s var(--obs-ease) .40s both;}
 
 /* Ícono de sector (chip) para el rótulo de tema. */
 .lt__icono{position:absolute;right:-4px;top:-4px;width:96px;height:96px;
   display:flex;align-items:center;justify-content:center;
-  background:var(--brand-secondary);border-radius:var(--radius-md);
+  background:var(--obs-qillu);border-radius:var(--radius-md);
   transform:translate(50%,-50%);} /* se resuelve dentro del flujo si molesta */
 .lt__icono svg{width:52px;height:52px;stroke:var(--bg-tinta);fill:none;
   stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
@@ -186,161 +292,255 @@ html,body{margin:0;padding:0;background:transparent;
 
 /* — ÚLTIMA HORA / COMUNICADO / ANUNCIO (banner ancho inferior) — */
 .breaking{position:absolute;left:0;right:0;bottom:120px;z-index:4;
-  display:flex;align-items:stretch;box-shadow:var(--shadow-md);}
-.breaking__etq{display:flex;flex-direction:column;justify-content:center;
-  padding:22px 40px;background:var(--brand-primary);color:var(--neutral-100);
+  display:flex;align-items:stretch;filter:drop-shadow(0 18px 34px rgba(0,0,0,.40));}
+.breaking__etq{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;
+  padding:24px 92px 24px 60px;margin-right:-46px;background:var(--obs-puka);color:var(--neutral-100);
+  clip-path:polygon(0 0,100% 0,calc(100% - 46px) 100%,0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
   font-family:var(--font-display);font-weight:900;text-transform:uppercase;line-height:1;}
-.breaking__etq b{font-size:38px;letter-spacing:.04em;}
-.breaking__etq small{font-size:18px;font-weight:600;letter-spacing:.10em;color:var(--puka-100);margin-top:6px;}
-.breaking__cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;
-  padding:22px 48px;background:rgba(36,31,28,.95);}
-.breaking__titular{font-family:var(--font-display);font-weight:800;font-size:44px;line-height:1.08;
-  color:var(--neutral-100);margin:0;}
-.breaking__sub{font-family:var(--font-body);font-size:26px;color:var(--neutral-300);margin:0;}
-.breaking--vino .breaking__etq{background:var(--bg-vino);}
-.breaking--amarillo .breaking__etq{background:var(--brand-secondary);color:var(--text-primary);}
+.breaking__etq b{font-size:40px;letter-spacing:.04em;}
+.breaking__etq small{font-size:17px;font-weight:700;letter-spacing:.14em;color:var(--puka-100);margin-top:8px;}
+.breaking__cuerpo{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;
+  padding:26px 64px 26px 96px;background:var(--obs-panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
+.breaking__cuerpo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(90deg,var(--brand-secondary) 0%,var(--brand-secondary) 30%,transparent 90%);}
+.breaking__titular{font-family:var(--font-display);font-weight:800;font-size:46px;line-height:1.08;
+  color:var(--neutral-100);margin:0;text-wrap:balance;}
+.breaking__sub{font-family:var(--font-body);font-weight:600;font-size:27px;color:var(--neutral-300);margin:0;}
+.breaking--vino .breaking__etq{background:var(--obs-vino);}
+.breaking--amarillo .breaking__etq{background:var(--obs-qillu);color:var(--text-primary);}
 .breaking--amarillo .breaking__etq small{color:var(--qillu-800);}
+.breaking .breaking__etq{animation:lt-barre .6s var(--obs-ease) both;--obs-corte:46px;}
+.breaking .breaking__cuerpo{animation:aparece .5s ease .18s both;}
+.breaking .breaking__titular{animation:sube-in .6s var(--obs-ease) .28s both;}
+.breaking .breaking__sub{animation:sube-in .6s var(--obs-ease) .38s both;}
+.breaking.anim-sube{animation:none;}
 
 /* — CITA / FRASE DESTACADA — */
-.cita-tv{max-width:1180px;padding:44px 56px;background:var(--bg-vino);color:var(--neutral-100);
-  border-left:10px solid var(--brand-secondary);box-shadow:var(--shadow-md);}
-.cita-tv__comilla{font-family:var(--font-display);font-weight:900;font-size:120px;line-height:.5;
-  color:var(--brand-secondary);display:block;height:60px;}
-.cita-tv__texto{font-family:var(--font-display);font-weight:800;font-size:52px;line-height:1.16;margin:0 0 18px;}
+.cita-tv{position:relative;max-width:1180px;padding:50px 64px 46px 72px;background:var(--obs-vino);color:var(--neutral-100);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),var(--obs-sombra);overflow:hidden;}
+.cita-tv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--obs-qillu);}
+.cita-tv__comilla{font-family:var(--font-display);font-weight:900;font-size:130px;line-height:.5;
+  color:var(--brand-secondary);display:block;height:62px;}
+.cita-tv__texto{font-family:var(--font-display);font-weight:800;font-size:52px;line-height:1.14;margin:0 0 22px;
+  text-wrap:balance;}
 .cita-tv__texto em{font-style:normal;color:var(--brand-secondary);}
-.cita-tv__autor{font-family:var(--font-body);font-weight:600;font-size:26px;
-  letter-spacing:.04em;text-transform:uppercase;color:var(--puka-200);margin:0;}
+.cita-tv__autor{display:inline-flex;align-items:center;gap:16px;font-family:var(--font-display);font-weight:700;font-size:23px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--puka-100);margin:0;}
+.cita-tv__autor::before{content:"";width:44px;height:3px;background:var(--brand-secondary);flex:none;}
 
 /* — EL DATO (estadística sobre video) — */
-.dato-tv{width:620px;padding:40px 44px;background:var(--bg-blanco);
-  border-top:8px solid var(--brand-primary);box-shadow:var(--shadow-md);}
+.dato-tv{position:relative;width:640px;padding:46px 46px 38px;background:var(--bg-blanco);border-radius:6px;overflow:hidden;
+  box-shadow:var(--obs-sombra-clara);}
+.dato-tv::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--obs-linea);}
 .dato-tv__kicker{display:flex;align-items:center;gap:12px;
-  font-family:var(--font-display);font-weight:700;font-size:22px;
-  letter-spacing:.10em;text-transform:uppercase;color:var(--brand-primary);margin:0 0 12px;}
-.dato-tv__kicker .punto{width:14px;height:14px;}
-.dato-tv__cifra{font-family:var(--font-data);font-weight:700;font-size:140px;line-height:.9;
-  font-variant-numeric:tabular-nums;color:var(--brand-primary);margin:0;}
-.dato-tv__label{font-family:var(--font-body);font-size:32px;line-height:1.25;
-  color:var(--text-primary);margin:14px 0 18px;}
-.dato-tv__barras{display:flex;gap:6px;margin:0 0 18px;}
-.dato-tv__barras i{flex:1;height:16px;border-radius:3px;background:var(--neutral-300);}
-.dato-tv__barras i.on{background:var(--brand-primary);}
-.dato-tv__fuente{font-family:var(--font-body);font-size:20px;line-height:1.35;color:var(--obs-tenue);margin:0;overflow-wrap:anywhere;}
-.dato-tv--tinta{background:var(--bg-tinta);border-top-color:var(--brand-secondary);}
+  font-family:var(--font-display);font-weight:800;font-size:21px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--brand-primary);margin:0 0 14px;}
+.dato-tv__kicker .punto{width:13px;height:13px;}
+.dato-tv__cifra{font-family:var(--font-display);font-weight:900;font-size:150px;line-height:.9;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--brand-primary);margin:0;}
+.dato-tv__label{font-family:var(--font-body);font-weight:600;font-size:33px;line-height:1.22;
+  color:var(--text-primary);margin:16px 0 20px;}
+.dato-tv__barras{display:flex;gap:7px;margin:0 0 20px;}
+.dato-tv__barras i{flex:1;height:16px;border-radius:var(--radius-full);background:var(--neutral-200);}
+.dato-tv__barras i.on{background:var(--obs-puka);}
+.dato-tv__fuente{font-family:var(--font-body);font-size:19px;line-height:1.35;color:var(--obs-tenue);margin:0;
+  padding-top:16px;border-top:1px solid var(--neutral-200);overflow-wrap:anywhere;}
+.dato-tv--tinta{background:var(--obs-panel);box-shadow:var(--obs-filo),var(--obs-sombra);}
+.dato-tv--tinta::before{background:var(--obs-qillu);}
 .dato-tv--tinta .dato-tv__cifra,.dato-tv--tinta .dato-tv__kicker{color:var(--brand-secondary);}
 .dato-tv--tinta .dato-tv__label{color:var(--neutral-100);}
-.dato-tv--tinta .dato-tv__fuente{color:var(--neutral-500);}
+.dato-tv--tinta .dato-tv__fuente{color:var(--neutral-400);border-top-color:rgba(255,255,255,.14);}
+.dato-tv--tinta .dato-tv__barras i{background:rgba(255,255,255,.16);}
+.dato-tv--tinta .dato-tv__barras i.on{background:var(--obs-qillu);}
 
 /* — PROYECTO DE LEY / INICIATIVA — */
-.pl{width:820px;padding:40px 48px;background:var(--bg-blanco);box-shadow:var(--shadow-md);
-  border-left:10px solid var(--brand-primary);}
-.pl__estado{display:inline-block;font-family:var(--font-display);font-weight:700;
-  font-size:20px;letter-spacing:.08em;text-transform:uppercase;
-  padding:8px 18px;border-radius:var(--radius-sm);
-  background:var(--brand-secondary);color:var(--bg-tinta);margin:0 0 16px;}
-.pl__kicker{font-family:var(--font-display);font-weight:700;font-size:22px;
-  letter-spacing:.10em;text-transform:uppercase;color:var(--brand-primary);margin:0 0 8px;}
-.pl__titulo{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1.12;
-  color:var(--text-primary);margin:0 0 14px;}
-.pl__meta{font-family:var(--font-data);font-weight:600;font-size:22px;
-  font-variant-numeric:tabular-nums;color:var(--obs-tenue);margin:0;}
+.pl{position:relative;width:860px;padding:42px 52px 40px 64px;background:var(--bg-blanco);border-radius:6px;overflow:hidden;
+  box-shadow:var(--obs-sombra-clara);}
+.pl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--obs-puka);}
+.pl__estado{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;
+  font-size:19px;letter-spacing:.12em;text-transform:uppercase;line-height:1;
+  padding:10px 20px;border-radius:var(--radius-full);
+  background:var(--obs-qillu);color:var(--bg-tinta);margin:0 0 20px;}
+.pl__estado::before{content:"";width:9px;height:9px;border-radius:var(--radius-full);background:var(--bg-tinta);}
+.pl__kicker{font-family:var(--font-display);font-weight:800;font-size:21px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--brand-primary);margin:0 0 10px;}
+.pl__titulo{font-family:var(--font-display);font-weight:800;font-size:42px;line-height:1.1;
+  color:var(--text-primary);margin:0 0 18px;text-wrap:balance;}
+.pl__meta{font-family:var(--font-data);font-weight:600;font-size:21px;
+  font-variant-numeric:tabular-nums;color:var(--obs-tenue);margin:0;
+  padding-top:16px;border-top:1px solid var(--neutral-200);}
 
 /* — TARJETA DE PREGUNTA (entrevistas) — */
-.pregunta{max-width:1200px;padding:36px 52px;background:rgba(36,31,28,.95);
-  border-left:10px solid var(--brand-secondary);box-shadow:var(--shadow-md);}
-.pregunta__etq{font-family:var(--font-display);font-weight:700;font-size:20px;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--brand-secondary);margin:0 0 10px;
+.pregunta{position:relative;max-width:1240px;padding:36px 64px 40px 64px;background:var(--obs-panel);overflow:hidden;
+  box-shadow:var(--obs-filo),var(--obs-sombra);}
+.pregunta::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--obs-qillu);}
+.pregunta__etq{font-family:var(--font-display);font-weight:800;font-size:19px;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--brand-secondary);margin:0 0 14px;
   display:flex;align-items:center;gap:12px;}
-.pregunta__texto{font-family:var(--font-display);font-weight:800;font-size:46px;line-height:1.14;
-  color:var(--neutral-100);margin:0;}
+.pregunta__texto{font-family:var(--font-display);font-weight:800;font-size:48px;line-height:1.12;
+  color:var(--neutral-100);margin:0;text-wrap:balance;}
 
 /* — MARCO "REPRODUCIENDO VIDEO / MATERIAL" — */
+/* Cuatro esquinas en vez de un recuadro entero: enmarca sin tapar. */
 .videomarco{position:absolute;inset:0;z-index:3;pointer-events:none;}
-.videomarco__borde{position:absolute;inset:40px;border:5px solid var(--brand-primary);}
-.videomarco__etq{position:absolute;top:64px;left:64px;display:inline-flex;align-items:center;gap:14px;
-  padding:12px 26px;background:var(--brand-primary);color:var(--neutral-100);
-  font-family:var(--font-display);font-weight:800;font-size:24px;
-  letter-spacing:.10em;text-transform:uppercase;}
-.videomarco__credito{position:absolute;left:64px;bottom:64px;max-width:1000px;
-  padding:12px 24px;background:rgba(36,31,28,.9);color:var(--neutral-200);
-  font-family:var(--font-body);font-size:22px;}
+.videomarco__borde{position:absolute;inset:40px;border:0;
+  --e:var(--brand-primary);--g:6px;--l:110px;
+  background:
+    linear-gradient(var(--e),var(--e)) left top/var(--l) var(--g) no-repeat,
+    linear-gradient(var(--e),var(--e)) left top/var(--g) var(--l) no-repeat,
+    linear-gradient(var(--e),var(--e)) right top/var(--l) var(--g) no-repeat,
+    linear-gradient(var(--e),var(--e)) right top/var(--g) var(--l) no-repeat,
+    linear-gradient(var(--e),var(--e)) left bottom/var(--l) var(--g) no-repeat,
+    linear-gradient(var(--e),var(--e)) left bottom/var(--g) var(--l) no-repeat,
+    linear-gradient(var(--e),var(--e)) right bottom/var(--l) var(--g) no-repeat,
+    linear-gradient(var(--e),var(--e)) right bottom/var(--g) var(--l) no-repeat;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));}
+.videomarco__etq{position:absolute;top:72px;left:72px;display:inline-flex;align-items:center;gap:14px;
+  padding:13px 44px 13px 24px;background:var(--obs-puka);color:var(--neutral-100);
+  clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26);
+  font-family:var(--font-display);font-weight:800;font-size:23px;line-height:1;
+  letter-spacing:.16em;text-transform:uppercase;}
+.videomarco__credito{position:absolute;left:72px;bottom:72px;max-width:1000px;
+  padding:12px 26px;background:var(--obs-panel);color:var(--neutral-200);border-radius:var(--radius-sm);
+  box-shadow:var(--obs-filo),0 8px 22px rgba(0,0,0,.35);
+  font-family:var(--font-body);font-weight:600;font-size:22px;}
 
 /* ================= TICKER / CINTILLO QUE CORRE ================= */
-.ticker{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:4;
-  display:flex;align-items:stretch;background:rgba(36,31,28,.96);overflow:hidden;}
-.ticker__etq{display:flex;align-items:center;gap:12px;flex:none;
-  padding:0 30px;background:var(--brand-primary);color:var(--neutral-100);
+.ticker{position:absolute;left:0;right:0;bottom:0;height:68px;z-index:4;
+  display:flex;align-items:stretch;overflow:hidden;
+  background:linear-gradient(180deg,rgba(44,38,34,.95) 0%,rgba(22,18,16,.98) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 -14px 34px rgba(0,0,0,.24);}
+.ticker::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--obs-linea);}
+.ticker__etq{position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex:none;
+  padding:0 54px 4px 34px;background:var(--obs-puka);color:var(--neutral-100);
+  clip-path:polygon(0 0,100% 0,calc(100% - 24px) 100%,0 100%);
   font-family:var(--font-display);font-weight:900;font-size:22px;
-  letter-spacing:.08em;text-transform:uppercase;}
+  letter-spacing:.12em;text-transform:uppercase;}
 .ticker__etq .punto{width:12px;height:12px;background:var(--brand-secondary);}
-.ticker__pista{flex:1;overflow:hidden;display:flex;align-items:center;}
+.ticker__pista{flex:1;overflow:hidden;display:flex;align-items:center;padding-bottom:4px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 60px,#000 calc(100% - 90px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 60px,#000 calc(100% - 90px),transparent 100%);}
 .ticker__track{display:inline-flex;align-items:center;white-space:nowrap;
   will-change:transform;animation:ticker-scroll 40s linear infinite;}
 .ticker__track:hover{animation-play-state:paused;}
-.ticker__item{display:inline-flex;align-items:center;gap:20px;padding:0 40px;
-  font-family:var(--font-body);font-weight:600;font-size:26px;color:var(--neutral-100);}
+.ticker__item{display:inline-flex;align-items:center;gap:22px;padding:0 44px;
+  font-family:var(--font-body);font-weight:600;font-size:27px;color:var(--neutral-100);}
 .ticker__item::before{content:"";width:10px;height:10px;border-radius:var(--radius-full);
   background:var(--brand-secondary);}
 
 /* ================= PANTALLAS STANDBY (layout común) ================= */
 .standby{position:absolute;inset:0;display:flex;flex-direction:column;
-  justify-content:center;padding:0 160px;gap:32px;}
-.standby--centro{align-items:center;text-align:center;padding:0 200px;}
+  justify-content:center;padding:0 160px 60px;gap:30px;}
+.standby--centro{align-items:center;text-align:center;padding:0 200px 60px;}
 .standby__kicker{display:inline-flex;align-items:center;gap:18px;
-  font-family:var(--font-display);font-weight:700;font-size:30px;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--esc-muted);}
-.standby__kicker .punto{width:20px;height:20px;background:var(--esc-accent);}
-.standby__titulo{font-family:var(--font-display);font-weight:900;font-size:130px;line-height:1.02;
-  color:var(--esc-text);margin:0;max-width:1400px;}
+  font-family:var(--font-display);font-weight:700;font-size:28px;line-height:1;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--esc-muted);}
+.standby__kicker .punto{width:18px;height:18px;background:var(--esc-accent);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--esc-accent) 22%,transparent);}
+/* Una raya que se desvanece tras la etiqueta: abre el bloque como una cabecera de sección. */
+.standby__kicker::after{content:"";width:150px;height:2px;margin-left:8px;flex:none;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--esc-accent) 80%,transparent),transparent);}
+.standby--centro .standby__kicker::before{content:"";width:150px;height:2px;margin-right:8px;flex:none;order:-1;
+  background:linear-gradient(270deg,color-mix(in srgb,var(--esc-accent) 80%,transparent),transparent);}
+.standby__titulo{font-family:var(--font-display);font-weight:900;font-size:132px;line-height:1;
+  letter-spacing:-.012em;color:var(--esc-text);margin:0;max-width:1400px;text-wrap:balance;}
 .standby--centro .standby__titulo{max-width:1500px;}
 .standby__titulo em{font-style:normal;color:var(--esc-accent);}
 .standby__sub{font-family:var(--font-display);font-weight:600;font-size:44px;line-height:1.2;
   color:var(--esc-muted);margin:0;max-width:1200px;}
 .standby__quechua{font-family:var(--font-body);font-style:italic;font-size:34px;
   color:var(--esc-muted);margin:0;}
-.standby__reloj{font-family:var(--font-data);font-weight:700;font-size:96px;line-height:1;
-  font-variant-numeric:tabular-nums;color:var(--esc-accent);margin:8px 0;}
-.standby__redes{display:flex;flex-wrap:wrap;gap:32px;margin-top:16px;
+/* El reloj o la cuenta: una ficha con filo, no un número suelto. */
+.standby__reloj{align-self:flex-start;display:inline-flex;align-items:center;
+  font-family:var(--font-data);font-weight:700;font-size:92px;line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--esc-accent);margin:12px 0 0;
+  padding:18px 40px 20px;border-radius:18px;
+  background:color-mix(in srgb,var(--esc-text) 6%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--esc-text) 14%,transparent),
+             inset 0 1px 0 color-mix(in srgb,var(--esc-text) 16%,transparent);}
+.standby--centro .standby__reloj{align-self:center;}
+.standby__redes{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;
   font-family:var(--font-display);font-weight:600;font-size:30px;
-  letter-spacing:.04em;color:var(--esc-text);}
-.standby__redes span{display:inline-flex;align-items:center;gap:14px;}
-.standby__redes span::before{content:"";width:14px;height:14px;flex:none;
+  letter-spacing:.03em;color:var(--esc-text);}
+.standby__redes span{display:inline-flex;align-items:center;gap:14px;padding:12px 28px 12px 22px;
+  border-radius:var(--radius-full);background:color-mix(in srgb,var(--esc-text) 7%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--esc-text) 16%,transparent);}
+.standby__redes span::before{content:"";width:12px;height:12px;flex:none;
   border-radius:var(--radius-full);background:var(--esc-accent);}
 
-/* Franja de firma inferior fija dentro de la pantalla full. */
+/* Franja de firma inferior fija dentro de la pantalla full: banda en penumbra con la raya de acento encima. */
 .standby__firma{position:absolute;left:0;right:0;bottom:0;height:110px;
   display:flex;align-items:center;justify-content:space-between;padding:0 160px;
-  border-top:6px solid var(--esc-accent);}
+  background:var(--esc-banda);border-top:0;}
+.standby__firma::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,var(--esc-accent) 0%,var(--esc-accent) 76%,
+    color-mix(in srgb,var(--esc-accent) 34%,transparent) 76%,color-mix(in srgb,var(--esc-accent) 34%,transparent) 100%);}
 .standby__firma-marca{display:flex;align-items:center;gap:20px;
   font-family:var(--font-display);font-weight:900;font-size:32px;
   letter-spacing:.02em;text-transform:uppercase;color:var(--esc-text);}
 .standby__firma-marca .punto{width:20px;height:20px;background:var(--esc-accent);}
-.standby__firma-cargo{font-family:var(--font-display);font-weight:600;font-size:22px;
-  letter-spacing:.10em;text-transform:uppercase;color:var(--esc-muted);}
+.standby__firma-cargo{font-family:var(--font-display);font-weight:600;font-size:21px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--esc-muted);}
 
-/* Barra de progreso/countdown para "en breve". */
-.barra-espera{position:absolute;left:0;right:0;bottom:110px;height:8px;background:transparent;}
-.barra-espera i{display:block;height:100%;background:var(--esc-accent);
+/* Barra de progreso/countdown para "en breve": fina, con la cabeza encendida. */
+.barra-espera{position:absolute;left:0;right:0;bottom:110px;height:6px;margin-bottom:-4px;z-index:1;
+  background:transparent;overflow:hidden;}
+.barra-espera i{display:block;height:100%;
+  background:linear-gradient(90deg,transparent 0%,var(--esc-text) 100%);opacity:.9;
   transform-origin:left;animation:barra-carga 8s linear infinite;}
 
+/* RETRATO de marca en una pantalla completa (imagen con fondo transparente; .retrato-lado en las pantallas de un
+   programa, .retrato-radio en el modo radio): de pie sobre la franja de firma, con sombra propia, y el punto de
+   marca se le pone detrás como contraluz. */
+.retrato-lado,.retrato-radio,.retrato-marca{
+  filter:drop-shadow(0 28px 46px rgba(0,0,0,.52)) drop-shadow(0 2px 3px rgba(0,0,0,.30));}
+/* Detrás del retrato el punto no es un disco: es una luz que se apaga sola hacia el borde (sin canto ni aros
+   gruesos), con un aro fino que solo se insinúa por arriba. */
+.escena:has(.retrato-lado[src]) .punto-gigante:not(.punto-gigante--tl),
+.escena:has(.retrato-radio[src]) .punto-gigante:not(.punto-gigante--tl){
+  width:1500px;height:1500px;right:-340px;bottom:-230px;box-shadow:none;
+  background:radial-gradient(circle closest-side,
+    color-mix(in srgb,var(--esc-brillo,var(--esc-accent)) 30%,transparent) 0%,
+    color-mix(in srgb,var(--esc-brillo,var(--esc-accent)) 19%,transparent) 26%,
+    color-mix(in srgb,var(--esc-brillo,var(--esc-accent)) 8%,transparent) 54%,
+    color-mix(in srgb,var(--esc-brillo,var(--esc-accent)) 2%,transparent) 80%,
+    transparent 100%);}
+.escena:has(.retrato-lado[src]) .punto-gigante:not(.punto-gigante--tl)::after,
+.escena:has(.retrato-radio[src]) .punto-gigante:not(.punto-gigante--tl)::after{
+  content:"";position:absolute;inset:23%;border-radius:var(--radius-full);
+  border:1.5px solid color-mix(in srgb,var(--esc-accent) 46%,transparent);
+  -webkit-mask-image:linear-gradient(200deg,#000 0%,transparent 62%);
+          mask-image:linear-gradient(200deg,#000 0%,transparent 62%);}
+/* La consigna o el logotipo de la marca en una placa clara (su letra es oscura). */
+.consigna,.placa-marca{
+  box-shadow:inset 0 0 0 1px rgba(36,31,28,.06),0 2px 4px rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.30);}
+
 /* ================= ANIMACIONES ================= */
-@keyframes pulso{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.7);}}
+@keyframes pulso{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.45;transform:scale(.78);}}
+@keyframes onda-vivo{0%{opacity:.85;transform:scale(.5);}80%,100%{opacity:0;transform:scale(1.55);}}
 @keyframes respira{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-18px) scale(1.03);}}
 @keyframes ticker-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 @keyframes barra-carga{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 @keyframes aparece{from{opacity:0;}to{opacity:1;}}
 @keyframes lt-in{from{opacity:0;transform:translateX(-60px);}to{opacity:1;transform:translateX(0);}}
-@keyframes sube-in{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
-@keyframes escala-in{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:scale(1);}}
+@keyframes sube-in{from{opacity:0;transform:translateY(34px);}to{opacity:1;transform:translateY(0);}}
+@keyframes escala-in{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:scale(1);}}
+/* Barrido de una placa con corte: se abre desde la izquierda hasta su forma. */
+@keyframes lt-barre{from{clip-path:polygon(0 0,0 0,0 100%,0 100%);}
+  to{clip-path:polygon(0 0,100% 0,calc(100% - var(--obs-corte)) 100%,0 100%);}}
+@keyframes lt-raya{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@keyframes lt-etq{from{opacity:0;transform:translateY(100%);}to{opacity:1;transform:translateY(0);}}
 
 /* Disparadores de entrada (corren al cargar la fuente en OBS). */
-.anim-lt{animation:lt-in .55s cubic-bezier(.2,.8,.2,1) both;}
-.anim-sube{animation:sube-in .55s cubic-bezier(.2,.8,.2,1) both;}
-.anim-escala{animation:escala-in .5s cubic-bezier(.2,.8,.2,1) both;}
-.anim-aparece{animation:aparece .8s ease both;}
-.anim-respira{animation:respira 5s ease-in-out infinite;}
+.anim-lt{animation:lt-in .6s var(--obs-ease) both;}
+.anim-sube{animation:sube-in .7s var(--obs-ease) both;}
+.anim-escala{animation:escala-in .6s var(--obs-ease) both;}
+.anim-aparece{animation:aparece .9s ease both;}
+.anim-respira{animation:respira 7s ease-in-out infinite;}
 /* Retardos escalonados para elementos internos. */
-.d1{animation-delay:.10s;} .d2{animation-delay:.22s;} .d3{animation-delay:.34s;} .d4{animation-delay:.46s;}
+.d1{animation-delay:.12s;} .d2{animation-delay:.24s;} .d3{animation-delay:.36s;} .d4{animation-delay:.48s;}
 
 /* ================= SELLO DEL DESPACHO (mosca) =================
    El arte del sello documental (puño + «Lema de la entidad»
@@ -350,21 +550,21 @@ html,body{margin:0;padding:0;background:transparent;
    tinta  = arte original oscuro con halo claro (fondos claros)
    color / color-placa = consigna a color (banda de prensa); el puño es
    negro, sobre video oscuro conviene color-placa */
-.sello-mosca{position:absolute;top:52px;right:60px;z-index:6;line-height:0;opacity:.95;}
+.sello-mosca{position:absolute;top:48px;right:56px;z-index:6;line-height:0;opacity:.97;}
 .sello-mosca img{display:block;width:300px;height:auto;}
 .sello-mosca__texto{display:block;padding:14px 20px;font:800 28px/1.1 var(--font-display);
   color:var(--text-primary);letter-spacing:.02em;text-transform:uppercase;}   /* sin arte del perfil: texto neutro */
-.sello-mosca--placa{background:rgba(245,241,236,.92);border-radius:var(--radius-md);
-  padding:16px 22px;box-shadow:var(--shadow-md);}
+.sello-mosca--placa{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,241,236,.94));border-radius:16px;
+  padding:16px 22px;box-shadow:inset 0 0 0 1px rgba(36,31,28,.06),var(--obs-sombra-clara);}
 .sello-mosca--blanco img{filter:brightness(0) invert(1)
   drop-shadow(0 2px 10px rgba(36,31,28,.55));}
 .sello-mosca--tinta img{filter:drop-shadow(0 1px 6px rgba(255,255,255,.45));}
 .sello-mosca--color img{filter:drop-shadow(0 1px 6px rgba(255,255,255,.40))
   drop-shadow(0 2px 8px rgba(36,31,28,.30));}
 /* Posiciones. Las inferiores libran la franja de firma (88px) del marco base. */
-.sello-mosca--si{right:auto;left:60px;}
+.sello-mosca--si{right:auto;left:56px;}
 .sello-mosca--id{top:auto;bottom:112px;}
-.sello-mosca--ii{top:auto;bottom:112px;right:auto;left:60px;}
+.sello-mosca--ii{top:auto;bottom:112px;right:auto;left:56px;}
 
 /* ================= PREVIEW (solo index.html; OBS no lo usa) ================= */
 /* El index escala el lienzo dentro de un marco con transform. */
@@ -373,51 +573,63 @@ html,body{margin:0;padding:0;background:transparent;
 
 /* Mientras obs.js trae los textos del perfil, la pieza espera quieta y oculta (como mucho 1,5 s). */
 html[data-cargando] body{visibility:hidden;}
-html[data-cargando] *{animation-play-state:paused !important;}
+html[data-cargando] *,html[data-cargando] *::before,html[data-cargando] *::after{animation-play-state:paused !important;}
 
 /* ================= CABINA EN VIVO (2026-12-05, tras el EP10 de la radio) ================= */
-/* FRASE EN GRANDE: lo que el invitado acaba de decir, al centro y en letra grande, sobre una franja de vino.
-   Va sobre el video (o sobre el modo radio); la cabina la publica y la oculta sin tocar OBS. */
-/* El centrado va en la caja: la animación de entrada (anim-escala) usa transform y pisaría un translate. */
-.frase-caja{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:90px;}
-.frase{position:relative;width:1560px;
-  padding:56px 80px 48px;background:var(--bg-vino);color:var(--neutral-100);
-  border-left:16px solid var(--brand-secondary);box-shadow:0 24px 60px rgba(0,0,0,.35);}
-.frase__comilla{position:absolute;left:52px;top:-46px;font-family:var(--font-display);font-weight:900;
-  font-size:200px;line-height:1;color:var(--brand-secondary);}
-.frase__texto{font-family:var(--font-display);font-weight:900;font-size:76px;line-height:1.08;margin:0;
-  text-wrap:balance;}
-.frase__autor{display:flex;align-items:center;gap:16px;margin:28px 0 0;font-family:var(--font-body);
-  font-weight:700;font-size:30px;letter-spacing:.04em;text-transform:uppercase;color:var(--puka-100);}
-.frase__autor .punto{width:16px;height:16px;background:var(--brand-secondary);}
+/* FRASE EN GRANDE: lo que el invitado acaba de decir, como una cita de autor: letra grande y limpia en una columna
+   al margen izquierdo, a media altura, sin placa, caja ni penumbra (no tapa la cara de quien habla ni oscurece la
+   imagen); la letra se sostiene con una sombra corta y pegada. Lo escrito entre *asteriscos* sale resaltado en el
+   amarillo de la marca. Va sobre el video (o sobre el modo radio); la cabina la publica y la oculta sin tocar OBS. */
+.frase-caja{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:150px 0 150px 64px;}
+.frase{position:relative;max-width:600px;text-align:left;color:var(--neutral-100);}
+.frase__comilla{display:block;width:72px;height:4px;margin:0 0 26px;overflow:hidden;text-indent:-999px;
+  background:var(--brand-secondary);box-shadow:0 1px 3px rgba(0,0,0,.6);}
+.frase__texto{font-family:var(--font-display);font-weight:800;font-size:58px;line-height:1.1;margin:0;
+  letter-spacing:-.008em;text-wrap:balance;text-shadow:0 1px 2px rgba(0,0,0,.9),0 3px 12px rgba(0,0,0,.6);}
+.frase__texto em{font-style:normal;color:var(--brand-secondary);}
+.frase--larga .frase__texto{font-size:44px;line-height:1.14;}
+.frase__autor{display:flex;align-items:center;gap:16px;margin:24px 0 0;
+  font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:.22em;text-transform:uppercase;
+  color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 8px rgba(0,0,0,.6);}
+.frase__autor .punto{display:none;}
 
 /* COMENTARIO DESTACADO: el comentario de la audiencia que se lee al aire (nombre y texto), arriba a la derecha
    para no chocar con los rótulos de abajo. */
-.comentario{width:880px;padding:30px 40px;background:var(--bg-blanco);color:var(--text-primary);
-  border-top:10px solid var(--brand-primary);box-shadow:0 18px 48px rgba(0,0,0,.30);}
-.comentario__etq{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-family:var(--font-display);
-  font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-primary);}
-.comentario__nombre{font-family:var(--font-display);font-weight:800;font-size:32px;margin:0 0 8px;}
-.comentario__texto{font-family:var(--font-body);font-weight:600;font-size:36px;line-height:1.22;margin:0;
-  color:var(--obs-tenue);}
+.comentario{position:relative;width:900px;padding:40px 46px 36px;background:var(--bg-blanco);color:var(--text-primary);
+  border-radius:6px;overflow:hidden;box-shadow:var(--obs-sombra-clara);}
+.comentario::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--obs-linea);}
+.comentario__etq{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-family:var(--font-display);
+  font-weight:800;font-size:19px;letter-spacing:.17em;text-transform:uppercase;color:var(--brand-primary);}
+.comentario__nombre{font-family:var(--font-display);font-weight:800;font-size:33px;margin:0 0 10px;}
+.comentario__texto{font-family:var(--font-body);font-weight:600;font-size:37px;line-height:1.22;margin:0;
+  color:var(--neutral-800);text-wrap:pretty;}
 
 /* MODO RADIO: pantalla opaca que cubre el video del invitado cuando solo llega su audio. Oculta, deja ver el video. */
 /* El contenido vive arriba (la franja de abajo es de los rótulos) y las ondas a la derecha, lejos de ellos. */
 .standby--radio{justify-content:flex-start;padding:200px 760px 0 160px;}
 .standby--radio .standby__titulo{font-size:110px;}
-.ondas{position:absolute;right:180px;top:300px;display:flex;align-items:flex-end;gap:18px;height:260px;}
-.ondas i{display:block;width:22px;border-radius:11px;background:var(--esc-accent);opacity:.92;
-  animation:onda 1.1s ease-in-out infinite;}
+.ondas{position:absolute;right:180px;top:300px;display:flex;align-items:center;gap:16px;height:280px;}
+.ondas i{display:block;width:18px;height:280px;border-radius:9px;
+  background:linear-gradient(180deg,var(--qillu-300),var(--esc-accent) 50%,var(--qillu-500));
+  transform:scaleY(.12);animation:onda 1.1s ease-in-out infinite;}
 .ondas i:nth-child(2n){animation-duration:.9s}.ondas i:nth-child(3n){animation-duration:1.4s}
 .ondas i:nth-child(4n){animation-duration:.7s}.ondas i:nth-child(5n){animation-duration:1.2s}
-@keyframes onda{0%,100%{height:28px}50%{height:260px}}
-@media (prefers-reduced-motion:reduce){.ondas i{animation:none;height:120px}}
+@keyframes onda{0%,100%{transform:scaleY(.12)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.ondas i{animation:none;transform:scaleY(.45)}}
 
 /* El retrato del titular en el modo radio (imagen de marca, fondo transparente): a la derecha, de pie sobre el borde de
    abajo y lejos de los rótulos de la izquierda. Con retrato, las ondas no van (chocarían). */
 .retrato-radio{position:absolute;right:40px;bottom:0;height:980px;max-width:900px;object-fit:contain;
-  object-position:bottom right;pointer-events:none;}
+  object-position:bottom right;pointer-events:none;
+  filter:drop-shadow(0 26px 44px rgba(0,0,0,.50)) drop-shadow(0 2px 3px rgba(0,0,0,.30));}
 .escena:has(.retrato-radio[src]) .ondas{display:none;}
+
+/* Una etiqueta que la cabina deja en blanco no se dibuja vacía: desaparece, y la pieza se acomoda. */
+.lt__kicker:has([data-param]:empty),.lt__kicker[data-param]:empty,
+.ticker__etq:has([data-param]:empty),.breaking__etq:has(b:empty),
+.comentario__etq:has([data-param]:empty),.pregunta__etq:has([data-param]:empty),
+.dato-tv__kicker:has([data-param]:empty),.videomarco__etq:has([data-param]:empty){display:none;}
+.breaking:has(.breaking__etq b:empty) .breaking__cuerpo{padding-left:60px;}
 
 /* Al salir de la cabina, las piezas se desvanecen en vez de desaparecer de golpe. */
 body.saliendo .escena{opacity:0;transition:opacity .35s ease;}
